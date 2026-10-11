@@ -1,1 +1,422 @@
+1. What is Kubernetes?
+Kubernetes (K8s) is an open-source container orchestration platform used to automate deployment, scaling, load balancing, and management of containerized applications.
 
+--------------------------------------------------
+
+2. What are the main components of Kubernetes Architecture?
+
+Control Plane Components:
+- API Server
+- ETCD
+- Scheduler
+- Controller Manager
+
+Worker Node Components:
+- Kubelet
+- Kube Proxy
+- Container Runtime (containerd/Docker)
+
+--------------------------------------------------
+
+3. What is ETCD?
+
+ETCD is a distributed key-value store used by Kubernetes to store cluster state, configuration, secrets, and metadata.
+
+--------------------------------------------------
+
+4. What is the role of the API Server?
+
+API Server is the entry point to the Kubernetes cluster. All kubectl commands communicate with the API Server.
+
+--------------------------------------------------
+
+5. What is Kubelet?
+
+Kubelet runs on every worker node and ensures containers are running according to Pod specifications.
+
+--------------------------------------------------
+
+6. Difference between Deployment and StatefulSet?
+
+Deployment:
+- Used for stateless applications
+- Pod names are random
+- Easy scaling
+
+StatefulSet:
+- Used for databases/stateful apps
+- Fixed Pod identity
+- Persistent storage
+
+Example:
+Deployment -> Nginx
+StatefulSet -> MySQL, MongoDB
+
+--------------------------------------------------
+
+7. What is a Pod?
+
+A Pod is the smallest deployable unit in Kubernetes that contains one or more containers sharing:
+- Network
+- Storage
+- Namespace
+
+--------------------------------------------------
+
+8. Difference between Pod and Container?
+
+Container:
+- Runs the application
+
+Pod:
+- Wrapper around one or more containers
+
+--------------------------------------------------
+
+9. What is a ReplicaSet?
+
+ReplicaSet ensures a specified number of pod replicas are always running.
+
+Example:
+replicas: 3
+If one pod fails, ReplicaSet automatically creates another.
+
+--------------------------------------------------
+
+10. What is a Deployment?
+
+Deployment manages ReplicaSets and provides:
+- Rolling Updates
+- Rollbacks
+- Scaling
+
+Commands:
+kubectl rollout status deployment/nginx
+kubectl rollout undo deployment/nginx
+
+--------------------------------------------------
+
+11. What are Namespaces?
+
+Namespaces logically separate resources within a cluster.
+
+Examples:
+- default
+- kube-system
+- dev
+- prod
+
+--------------------------------------------------
+
+12. What is a Service?
+
+A Service exposes Pods using a stable IP and DNS name.
+
+--------------------------------------------------
+
+13. Types of Services?
+
+1. ClusterIP
+2. NodePort
+3. LoadBalancer
+
+--------------------------------------------------
+
+14. Difference between ClusterIP, NodePort and LoadBalancer?
+
+ClusterIP:
+- Internal communication only
+
+NodePort:
+- Exposes service on node port
+
+LoadBalancer:
+- Creates cloud load balancer
+
+--------------------------------------------------
+
+15. What is Ingress?
+
+Ingress provides HTTP/HTTPS routing to services using rules and hostnames.
+
+Example:
+app.company.com -> frontend service
+api.company.com -> backend service
+
+--------------------------------------------------
+
+16. Difference between Ingress and LoadBalancer?
+
+LoadBalancer:
+- One external IP per service
+
+Ingress:
+- Single entry point for multiple services
+
+Ingress is cost-effective.
+
+--------------------------------------------------
+
+17. What are ConfigMaps?
+
+ConfigMaps store non-sensitive configuration data.
+
+Example:
+Database URLs
+Environment variables
+
+--------------------------------------------------
+
+18. What are Secrets?
+
+Secrets store sensitive data such as:
+- Passwords
+- API Keys
+- Tokens
+
+--------------------------------------------------
+
+19. Difference between ConfigMap and Secret?
+
+ConfigMap:
+- Non-sensitive data
+
+Secret:
+- Sensitive data (base64 encoded)
+
+--------------------------------------------------
+
+20. What is Persistent Volume (PV)?
+
+PV is cluster storage provisioned by administrator or dynamically created.
+
+--------------------------------------------------
+
+21. What is Persistent Volume Claim (PVC)?
+
+PVC is a request for storage by Pods.
+
+Relationship:
+Pod → PVC → PV → Storage
+
+--------------------------------------------------
+
+22. Difference between PV and PVC?
+
+PV:
+- Actual storage resource
+
+PVC:
+- Request for storage
+
+--------------------------------------------------
+
+23. What are Taints and Tolerations?
+
+Used to restrict pod scheduling.
+
+Taint:
+Prevents scheduling.
+
+Toleration:
+Allows pod to run on tainted node.
+
+--------------------------------------------------
+
+24. What is Node Selector?
+
+Simple way to schedule pods on specific nodes using labels.
+
+Example:
+nodeSelector:
+  disktype: ssd
+
+--------------------------------------------------
+
+25. Difference between Node Selector and Node Affinity?
+
+Node Selector:
+- Simple exact matching
+
+Node Affinity:
+- Advanced scheduling rules
+
+--------------------------------------------------
+
+26. What is a DaemonSet?
+
+Ensures one pod runs on every node.
+
+Examples:
+- Fluentd
+- Filebeat
+- Monitoring agents
+
+--------------------------------------------------
+
+27. What is a Job?
+
+Runs a task until completion.
+
+Example:
+Database backup
+
+--------------------------------------------------
+
+28. What is a CronJob?
+
+Runs Jobs on a schedule.
+
+Example:
+Daily backup at midnight.
+
+--------------------------------------------------
+
+29. What is HPA?
+
+Horizontal Pod Autoscaler automatically scales pods based on:
+- CPU
+- Memory
+- Custom metrics
+
+--------------------------------------------------
+
+30. What is VPA?
+
+Vertical Pod Autoscaler adjusts CPU and Memory resources of Pods.
+
+--------------------------------------------------
+
+31. What is Cluster Autoscaler?
+
+Automatically adds or removes worker nodes based on workload demand.
+
+--------------------------------------------------
+
+32. Difference between Requests and Limits?
+
+Request:
+Minimum resource guaranteed.
+
+Limit:
+Maximum resource allowed.
+
+--------------------------------------------------
+
+33. What is Cordon?
+
+Marks node unschedulable.
+
+Command:
+kubectl cordon node1
+
+--------------------------------------------------
+
+34. What is Drain?
+
+Safely evicts all pods from a node before maintenance.
+
+Command:
+kubectl drain node1 --ignore-daemonsets
+
+--------------------------------------------------
+
+35. What is Uncordon?
+
+Makes node schedulable again.
+
+Command:
+kubectl uncordon node1
+
+--------------------------------------------------
+
+36. What are Liveness and Readiness Probes?
+
+Liveness:
+Checks application health.
+
+Readiness:
+Checks if application is ready to receive traffic.
+
+--------------------------------------------------
+
+37. Difference between Liveness and Readiness?
+
+Liveness Failed:
+Container restarts.
+
+Readiness Failed:
+Traffic stops but container remains running.
+
+--------------------------------------------------
+
+38. What is Network Policy?
+
+Controls pod-to-pod communication like a firewall.
+
+--------------------------------------------------
+
+39. How do you troubleshoot a Pod not starting?
+
+1. kubectl get pods
+2. kubectl describe pod <pod-name>
+3. kubectl logs <pod-name>
+4. Check events
+5. Check image and resources
+
+-------------------------------------------------------------------------------===================-------------------------------------------------------
+Most Important Scenario-Based Questions for 6+ Years
+
+1. How would you troubleshoot pods stuck in Pending state?
+
+Answer:
+Check:
+- kubectl describe pod
+- Node resources
+- PVC binding
+- Taints/Tolerations
+- Scheduler events
+
+--------------------------------------------------
+
+2. Pod is running but application is inaccessible. What will you check?
+
+- Service
+- Endpoints
+- Ingress
+- Network Policy
+- Application logs
+- Readiness Probe
+
+--------------------------------------------------
+
+3. How do you perform Kubernetes cluster upgrades with zero downtime?
+
+- Upgrade control plane
+- Upgrade worker nodes one by one
+- Cordon & Drain nodes
+- Validate applications
+- Uncordon node
+
+--------------------------------------------------
+
+4. How do you secure a Kubernetes cluster?
+
+- RBAC
+- Network Policies
+- Secrets
+- Pod Security Standards
+- Image Scanning
+- Disable anonymous access
+
+--------------------------------------------------
+
+5. How do you monitor Kubernetes?
+
+Tools:
+- Prometheus
+- Grafana
+- ELK Stack
+- Fluentd
+- Datadog
+- Dynatrace
