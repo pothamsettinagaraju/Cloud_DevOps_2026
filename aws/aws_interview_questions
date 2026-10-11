@@ -17,40 +17,39 @@ Stateless.
 Supports both allow and deny rules.
 
 3. What is a VPC?
-Answer: A VPC (Virtual Private Cloud) is a logically isolated network in AWS where we can launch resources such as EC2, RDS, and EKS with complete control over networking, 
-routing, and security.
+Answer: A VPC (Virtual Private Cloud) is a logically isolated network in AWS where we can launch resources such as EC2, RDS, and EKS with complete control 
+over networking, routing, and security.
 
 4. Difference between Public and Private Subnet?
 Answer:
-Public Subnet
+Public Subnet:
 Has a route to Internet Gateway.
 Resources can directly access the internet.
-Private Subnet
+Private Subnet:
 No direct route to Internet Gateway.
 Usually accesses internet through NAT Gateway.
-5. What is the use of an Internet Gateway?
 
-Answer: Internet Gateway enables communication between resources inside a VPC and the internet. Without it, public subnet resources cannot access the internet.
+5. What is the use of an Internet Gateway?
+Answer: Internet Gateway enables communication between resources inside a VPC and the internet. Without it, public subnet resources cannot access the 
+internet.
 
 6. What is NAT Gateway?
-
-Answer: NAT Gateway allows instances in private subnets to access the internet for updates and package downloads without exposing them to inbound internet traffic.
+Answer: NAT Gateway allows instances in private subnets to access the internet for updates and package downloads without exposing them to inbound internet 
+traffic.
 
 7. Explain S3 Storage Classes.
-
 Answer:
+Storage Class	            :      Use Case
+Standard	                       Frequently accessed data
+Intelligent-Tiering	             Unknown access patterns
+Standard-IA	                     Infrequent access
+One Zone-IA	                     Non-critical backups
+Glacier Instant Retrieval	       Archived data with fast access
+Glacier Flexible Retrieval	     Long-term archives
+Deep Archive	                   Very rarely accessed data
 
-Storage Class	Use CaseStandard	Frequently accessed data
-Intelligent-Tiering	Unknown access patterns
-Standard-IA	Infrequent access
-One Zone-IA	Non-critical backups
-Glacier Instant Retrieval	Archived data with fast access
-Glacier Flexible Retrieval	Long-term archives
-Deep Archive	Very rarely accessed data
 8. What is the difference between EBS and S3?
-
 Answer:
-
 EBS	S3Block Storage	Object Storage
 Attached to EC2	Accessible via API
 Low latency	Highly scalable
