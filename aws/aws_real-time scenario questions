@@ -1,235 +1,177 @@
 1. Production Website Suddenly Becomes Slow
-Question
-
+Question:
 Users report that the application is responding very slowly. How would you troubleshoot?
-
-Answer
-
-My approach:
-
-Check CloudWatch metrics:
-
-CPU Utilization
-Memory usage
-Disk utilization
-Network traffic
-
-Check Load Balancer metrics:
-
-Target response time
-Healthy hosts
-
-Verify application logs.
-
-Check database performance:
-
-Slow queries
-Connection count
-
-Check Kubernetes pods:
-
-Shell
-kubectl top pod
-kubectl top node
-
-Verify recent deployments.
-
-Rollback if issue started after deployment.
+Answer:
+ My approach:
+  1. Check CloudWatch metrics:
+     -> CPU Utilization
+     -> Memory usage
+     -> Disk utilization
+     -> Network traffic
+  2. Check Load Balancer metrics:
+     -> Target response time
+     -> Healthy hosts
+  3. Verify application logs.
+  4. Check database performance:
+     -> Slow queries
+     -> Connection count
+  5. Check Kubernetes pods:
+     Shell:
+       # kubectl top pod
+       # kubectl top node
+  6. Verify recent deployments.
+  7. Rollback if issue started after deployment.
 
 Interview Tip: Always start from monitoring dashboards before making assumptions.
 
 2. Entire Application is Down
-Question
-
+Question:
 Production website is unavailable. What would you do first?
-
-Answer
-
+Answer:
 Follow Layer-by-Layer troubleshooting:
-
-Plain Text
-DNS
-↓
-Load Balancer
-↓
-Ingress
-↓
-Service
-↓
-Pods
-↓
-Database
+  DNS
+  ↓
+  Load Balancer
+  ↓
+  Ingress
+  ↓
+  Service
+  ↓
+  Pods
+  ↓
+  Database
 
 Commands:
-
-Shell
-nslookup myapp.com
- 
-kubectl get ingress
- 
-kubectl get svc
- 
-kubectl get pods
- 
-kubectl logs pod-name
-``
+  Shell:
+    nslookup myapp.com
+    kubectl get ingress
+    kubectl get svc
+    kubectl get pods
+    kubectl logs pod-name
 
 Check:
+  DNS resolution
+  Load balancer health
+  Pod readiness
+  Application logs
+  Database connectivity
 
-DNS resolution
-Load balancer health
-Pod readiness
-Application logs
-Database connectivity
 3. Pod Keeps Restarting (CrashLoopBackOff)
-Question
-
+Question:
 A pod is restarting continuously. How will you troubleshoot?
-
-Answer
-Shell
-kubectl get pods
- 
-kubectl describe pod app-pod
- 
-kubectl logs app-pod
- 
-kubectl logs app-pod --previous
+Answer:
+ Shell:
+  kubectl get pods
+  kubectl describe pod app-pod
+  kubectl logs app-pod
+  kubectl logs app-pod --previous
 
 Common causes:
+  Wrong environment variables
+  Memory limits exceeded
+  Missing secrets
+  Database connection failures
+  Application startup failures
 
-Wrong environment variables
-Memory limits exceeded
-Missing secrets
-Database connection failures
-Application startup failures
 4. Node Goes Not Ready in EKS
-Question
-
+Question:
 One worker node becomes NotReady. What's your action plan?
-
-Answer
-Shell
-kubectl get nodes
- 
-kubectl describe node node-name
+Answer:
+ Shell:
+  kubectl get nodes
+  kubectl describe node node-name
 
 Check:
-
-kubelet status
-Disk space
-Memory usage
-Node networking
+  kubelet status
+  Disk space
+  Memory usage
+  Node networking
 
 Login to node:
-
-Shell
-systemctl status kubelet
-df -h
-free -m
+ Shell:
+  systemctl status kubelet
+  df -h
+  free -m
 
 If unhealthy:
-
 Cordone node
 Drain workloads
 Replace node through ASG
-Shell
-kubectl drain node-name --ignore-daemonsets
+ Shell
+  kubectl drain node-name --ignore-daemonsets
+
 5. High CPU Utilization in EC2
-Question
-
+Question:
 An EC2 instance CPU is consistently above 90%.
-
-Answer
-
+Answer:
 Check:
-
-Shell
-top
- 
-htop
- 
-ps aux --sort=-%cpu
+ Shell:
+  top
+  htop 
+  ps aux --sort=-%cpu
 
 Identify:
-
-Application process
-Memory leak
-Infinite loop
+  Application process
+  Memory leak
+  Infinite loop
 
 Possible actions:
+  Scale vertically
+  Scale horizontally
+  Optimize application
+  Enable Auto Scaling
 
-Scale vertically
-Scale horizontally
-Optimize application
-Enable Auto Scaling
 6. AWS Bill Suddenly Increased
-Question
-
+Question:
 Your AWS cost doubled this month. How do you investigate?
-
-Answer
-
-Check:
-
-AWS Cost Explorer
-Billing Dashboard
-Resource inventory
+Answer:
+ Check:
+  AWS Cost Explorer
+  Billing Dashboard
+  Resource inventory
 
 Look for:
-
-Unused EC2 instances
-Idle EBS volumes
-NAT Gateway charges
-Data transfer charges
-Load Balancers
-Large EKS clusters
+  Unused EC2 instances
+  Idle EBS volumes
+  NAT Gateway charges
+  Data transfer charges
+  Load Balancers
+  Large EKS clusters
 
 Use tags for cost allocation.
 
 7. S3 Bucket Accidentally Deleted Production Files
-Question
-
+Question:
 Critical files were deleted from S3.
-
-Answer
-
+Answer:
 If versioning enabled:
-
-Plain Text
-S3
-→ Versions
-→ Restore previous version
+ S3
+  → Versions
+  → Restore previous version
 
 Best practices:
+  Enable Versioning
+  Enable MFA Delete
+  Cross-region replication
+  Regular backups
 
-Enable Versioning
-Enable MFA Delete
-Cross-region replication
-Regular backups
 8. RDS Database is Running Out of Storage
-Answer
-
-Check:
-
-Plain Text
-CloudWatch
-→ FreeStorageSpace
+Answer:
+ Check:
+  CloudWatch
+  → FreeStorageSpace
 
 Actions:
-
-Increase storage online
-Purge old data
-Enable storage autoscaling
-Archive historical records
+  Increase storage online
+  Purge old data
+  Enable storage autoscaling
+  Archive historical records
 
 Short-term: Increase storage.
-
 Long-term: Retention policy.
 
 9. Deployment Failed in Production
-Question
-
+Question:
 A deployment failed. What's your rollback strategy?
 
 Kubernetes
