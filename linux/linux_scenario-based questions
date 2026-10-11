@@ -1,0 +1,756 @@
+LINUX SCENARIO-BASED INTERVIEW QUESTIONS & ANSWERS
+(7+ YEARS DEVOPS ENGINEER)
+
+=================================================
+1. Production Linux Server is Slow. How do you troubleshoot?
+=================================================
+
+Answer:
+
+Step 1: Check CPU
+
+top
+htop
+ps aux --sort=-%cpu
+
+Step 2: Check Memory
+
+free -h
+vmstat 1 5
+
+Step 3: Check Disk I/O
+
+iostat -xz 1 5
+
+Step 4: Check Disk Space
+
+df -h
+
+Step 5: Check Network
+
+ss -tulpn
+
+Root Cause:
+High CPU, memory leak, disk bottleneck, or network issue.
+
+=================================================
+2. Disk Utilization Reached 100%.
+=================================================
+
+Answer:
+
+Check usage:
+
+df -h
+
+Identify large directories:
+
+du -sh /*
+
+Find large files:
+
+find / -type f -size +1G
+
+Actions:
+
+Remove old logs
+Compress backup files
+Clear temp data
+Extend filesystem
+
+=================================================
+3. One Server is Not Reachable Through SSH.
+=================================================
+
+Answer:
+
+Check server access through console.
+
+Verify SSH service:
+
+systemctl status sshd
+
+Check listening port:
+
+ss -tulpn | grep 22
+
+Check firewall:
+
+firewall-cmd --list-all
+
+Check logs:
+
+journalctl -u sshd
+
+=================================================
+4. High CPU Utilization on Linux Server.
+=================================================
+
+Answer:
+
+Find top processes:
+
+top
+htop
+ps aux --sort=-%cpu
+
+Check:
+
+Application issues
+Infinite loops
+Heavy batch jobs
+
+Take action after RCA.
+
+=================================================
+5. High Memory Utilization.
+=================================================
+
+Answer:
+
+free -h
+
+Check top consumers:
+
+ps aux --sort=-%mem | head
+
+Check:
+
+Memory leaks
+Java heap issues
+Cache consumption
+
+=================================================
+6. Filesystem Suddenly Filled Overnight.
+=================================================
+
+Answer:
+
+Check:
+
+df -h
+
+Find recent large files:
+
+find / -type f -mtime -1 -exec ls -lh {} \;
+
+Investigate:
+
+Logs
+Backups
+Core dumps
+
+=================================================
+7. Server Rebooted Unexpectedly.
+=================================================
+
+Answer:
+
+Check reboot history:
+
+last reboot
+
+Review logs:
+
+journalctl -b -1
+
+Possible causes:
+
+Kernel panic
+OOM Kill
+Cloud restart
+Hardware issues
+
+=================================================
+8. Application Service Is Down.
+=================================================
+
+Answer:
+
+Check service:
+
+systemctl status nginx
+
+Start service:
+
+systemctl restart nginx
+
+Review logs:
+
+journalctl -xe
+
+Validate dependencies.
+
+=================================================
+9. A Process is Consuming 99% CPU.
+=================================================
+
+Answer:
+
+Identify process:
+
+ps aux --sort=-%cpu
+
+Get PID details:
+
+top -p PID
+
+Analyze process logs.
+
+Restart service if required.
+
+=================================================
+10. How Do You Handle Log Files Growing Rapidly?
+=================================================
+
+Answer:
+
+Locate logs:
+
+du -sh /var/log/*
+
+Compress logs:
+
+gzip filename
+
+Configure log rotation:
+
+/etc/logrotate.conf
+
+=================================================
+11. Server is Running Out of Inodes.
+=================================================
+
+Answer:
+
+Check inode usage:
+
+df -i
+
+Identify directories with many files:
+
+find / -xdev -type f | cut -d "/" -f2 | sort | uniq -c | sort -n
+
+Remove unwanted small files.
+
+=================================================
+12. Users Report Website Not Accessible.
+=================================================
+
+Answer:
+
+Check service:
+
+systemctl status nginx
+
+Check ports:
+
+ss -tulpn
+
+Test locally:
+
+curl localhost
+
+Check firewall and DNS.
+
+=================================================
+13. Linux Service Fails to Start.
+=================================================
+
+Answer:
+
+Check:
+
+systemctl status service-name
+
+Review logs:
+
+journalctl -xe
+
+Validate:
+
+Port availability
+Configuration
+Permissions
+
+=================================================
+14. How Would You Troubleshoot DNS Issues?
+=================================================
+
+Answer:
+
+nslookup google.com
+
+dig google.com
+
+Check:
+
+/etc/resolv.conf
+
+Verify DNS server reachability.
+
+=================================================
+15. Application Cannot Connect to Database.
+=================================================
+
+Answer:
+
+Test network:
+
+ping dbserver
+
+Test port:
+
+telnet dbserver 3306
+
+Check firewall.
+
+Check DB credentials.
+
+=================================================
+16. One User Cannot Login to Linux Server.
+=================================================
+
+Answer:
+
+Check account:
+
+id username
+
+Check lock status:
+
+passwd -S username
+
+Review:
+
+/etc/passwd
+/etc/shadow
+
+=================================================
+17. Linux Server Has Frequent OOM Errors.
+=================================================
+
+Answer:
+
+Check logs:
+
+dmesg | grep -i kill
+
+Inspect memory:
+
+free -h
+
+Find memory-heavy processes:
+
+ps aux --sort=-%mem
+
+=================================================
+18. How Do You Find Who Deleted a File?
+=================================================
+
+Answer:
+
+Check:
+
+auditd logs
+
+ausearch -f filename
+
+Review shell history.
+
+=================================================
+19. Application Port Not Listening.
+=================================================
+
+Answer:
+
+Check service:
+
+systemctl status app
+
+Check listening ports:
+
+ss -tulpn
+
+Review logs.
+
+Verify startup configuration.
+
+=================================================
+20. Linux Server Booting Slowly.
+=================================================
+
+Answer:
+
+Check boot timing:
+
+systemd-analyze
+
+Detailed report:
+
+systemd-analyze blame
+
+Investigate slow services.
+
+=================================================
+21. Too Many Zombie Processes.
+=================================================
+
+Answer:
+
+Find zombies:
+
+ps -el | grep Z
+
+Identify parent process.
+
+Restart parent service if required.
+
+=================================================
+22. CPU Load Average is Very High.
+=================================================
+
+Answer:
+
+Check:
+
+uptime
+
+Investigate:
+
+top
+vmstat
+
+Find overloaded process.
+
+=================================================
+23. Permission Denied Error for Application.
+=================================================
+
+Answer:
+
+Check permissions:
+
+ls -l
+
+Check ownership:
+
+chown user:group file
+
+Check SELinux:
+
+getenforce
+
+=================================================
+24. Cron Job is Not Running.
+=================================================
+
+Answer:
+
+Check cron status:
+
+systemctl status crond
+
+Review schedule:
+
+crontab -l
+
+Check logs:
+
+grep CRON /var/log/cron
+
+=================================================
+25. Backup Job Failed.
+=================================================
+
+Answer:
+
+Verify:
+
+Disk space
+Network
+Permissions
+
+Check logs.
+
+Run backup manually.
+
+=================================================
+26. How Do You Troubleshoot NFS Mount Issues?
+=================================================
+
+Answer:
+
+Check mount:
+
+mount | grep nfs
+
+Verify NFS service.
+
+Test connectivity.
+
+Review exports.
+
+=================================================
+27. Server Has High I/O Wait.
+=================================================
+
+Answer:
+
+Check:
+
+iostat -xz 1
+
+Look for:
+
+Heavy reads
+Heavy writes
+Database bottlenecks
+
+=================================================
+28. User Accidentally Changed File Permissions.
+=================================================
+
+Answer:
+
+Check:
+
+ls -l
+
+Restore permissions:
+
+chmod 644 file
+
+Verify ownership.
+
+=================================================
+29. How Do You Investigate a Security Incident?
+=================================================
+
+Answer:
+
+Check:
+
+last
+lastlog
+journalctl
+
+Review:
+
+SSH logs
+Sudo logs
+Audit logs
+
+Identify suspicious activity.
+
+=================================================
+30. Root Filesystem Is Full During Production Hours.
+=================================================
+
+Answer:
+
+Check:
+
+df -h
+
+Locate large files:
+
+du -sh /*
+
+Immediate action:
+
+Archive logs
+Remove temp files
+Extend disk if necessary
+
+=================================================
+31. Application Suddenly Stops Responding.
+=================================================
+
+Answer:
+
+Verify service.
+
+Check:
+
+top
+free -h
+journalctl
+
+Identify resource bottlenecks.
+
+=================================================
+32. How Do You Validate Server Health After Reboot?
+=================================================
+
+Answer:
+
+uptime
+free -h
+df -h
+systemctl --failed
+ss -tulpn
+
+Verify:
+
+Services
+Network
+Applications
+Mount points
+
+=================================================
+33. SELinux Is Blocking Application Access.
+=================================================
+
+Answer:
+
+Check:
+
+getenforce
+
+Review logs:
+
+ausearch -m avc
+
+Temporarily test:
+
+setenforce 0
+
+Implement proper SELinux policy.
+
+=================================================
+34. Filesystem Mounted Read-Only.
+=================================================
+
+Answer:
+
+Check:
+
+mount
+
+Review logs:
+
+dmesg
+
+Possible causes:
+
+Filesystem corruption
+Disk issues
+
+Run fsck during maintenance.
+
+=================================================
+35. How Do You Troubleshoot Network Latency?
+=================================================
+
+Answer:
+
+ping
+
+traceroute
+
+mtr
+
+Check:
+
+Packet loss
+Routing issues
+Bandwidth utilization
+
+=================================================
+36. Critical Process Keeps Crashing.
+=================================================
+
+Answer:
+
+Review:
+
+systemctl status service
+
+Check logs:
+
+journalctl -u service
+
+Investigate:
+
+Resource issues
+Code bugs
+Configuration problems
+
+=================================================
+37. Linux Server Is Receiving Too Many Connections.
+=================================================
+
+Answer:
+
+Check:
+
+ss -ant
+
+Count connections:
+
+netstat -an | wc -l
+
+Investigate:
+
+DDoS
+Traffic spikes
+Application bottlenecks
+
+=================================================
+38. Multiple Users Report Slowness on Shared Server.
+=================================================
+
+Answer:
+
+Check:
+
+top
+htop
+vmstat
+
+Identify resource-intensive users or processes.
+
+=================================================
+39. How Do You Perform Storage Health Checks?
+=================================================
+
+Answer:
+
+lsblk
+
+df -h
+
+smartctl -a /dev/sda
+
+Check:
+
+Disk health
+Filesystem usage
+I/O performance
+
+=================================================
+40. How Do You Handle a Critical Linux Production Incident?
+=================================================
+
+Answer:
+
+1. Assess impact.
+2. Check server health.
+3. Analyze logs.
+4. Restore service.
+5. Notify stakeholders.
+6. Monitor stability.
+7. Perform RCA.
+8. Implement preventive measures.
+
+=================================================
+BEST ANSWER FORMAT FOR 7+ YEARS DEVOPS
+=================================================
+
+Situation → Investigation → Commands → Root Cause → Resolution → Prevention
+
+Example:
+
+"Users reported application slowness. I first checked CPU, memory, disk, and network utilization using top, free -h, vmstat, and iostat. I identified high memory consumption caused by a Java process. After tuning heap 
+settings and restarting the service, performance was restored. Finally, I implemented monitoring alerts to prevent recurrence."
