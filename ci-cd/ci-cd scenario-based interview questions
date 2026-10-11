@@ -1,0 +1,358 @@
+CI/CD Scenario-Based Interview Questions & Answers
+(7+ Years DevOps Engineer)
+
+Q1. A deployment to production failed after Jenkins successfully completed all stages. How do you troubleshoot?
+
+Answer:
+1. Check deployment logs in Jenkins.
+2. Verify Kubernetes deployment events.
+3. Check pod status and logs.
+4. Validate image availability in registry.
+5. Check readiness/liveness probes.
+6. Verify ConfigMaps and Secrets.
+7. Roll back to the previous stable version if required.
+
+Commands:
+kubectl get pods -A
+kubectl describe pod <pod-name>
+kubectl logs <pod-name>
+kubectl rollout undo deployment/app
+
+--------------------------------------------------
+
+Q2. Jenkins build is failing after recent code changes. What steps would you take?
+
+Answer:
+- Review Jenkins console output.
+- Verify recent commits.
+- Check dependency changes.
+- Validate build tool configurations.
+- Run build locally.
+- Compare successful and failed builds.
+- Revert problematic commit if necessary.
+
+--------------------------------------------------
+
+Q3. Pipeline execution time increased from 15 minutes to 45 minutes. What would you investigate?
+
+Answer:
+- Check slow stages.
+- Analyze build agent resources.
+- Review network latency.
+- Check dependency downloads.
+- Verify parallel execution.
+- Enable caching.
+- Review recent pipeline modifications.
+
+--------------------------------------------------
+
+Q4. Developers complain that deployments take too long. How would you optimize the CI/CD pipeline?
+
+Answer:
+- Enable parallel stages.
+- Cache dependencies.
+- Use Docker layer caching.
+- Use incremental builds.
+- Auto-scale Jenkins agents.
+- Reduce unnecessary tests.
+- Optimize container images.
+
+--------------------------------------------------
+
+Q5. Production deployment succeeded but users cannot access the application. What would you check?
+
+Answer:
+- Pod health.
+- Service endpoints.
+- Load balancer status.
+- Ingress configuration.
+- DNS records.
+- Network policies.
+- Application logs.
+
+Commands:
+kubectl get pods
+kubectl get svc
+kubectl get ingress
+kubectl logs pod-name
+
+--------------------------------------------------
+
+Q6. A new release introduced critical bugs in production. What would you do?
+
+Answer:
+- Trigger rollback immediately.
+- Inform stakeholders.
+- Restore stable release.
+- Analyze root cause.
+- Fix bug in lower environment.
+- Retest and redeploy.
+
+--------------------------------------------------
+
+Q7. ArgoCD displays OutOfSync. What is your approach?
+
+Answer:
+OutOfSync means the cluster state differs from the Git repository state.
+
+Steps:
+- Compare manifests.
+- Identify manual changes.
+- Review ArgoCD events.
+- Perform Sync.
+- Prevent manual changes in production.
+
+--------------------------------------------------
+
+Q8. Jenkins Master server goes down. How would you handle it?
+
+Answer:
+- Restore Jenkins from backup.
+- Move workloads to standby instance.
+- Recover Jenkins home directory.
+- Reconfigure agents.
+- Validate jobs and credentials.
+- Resume pipeline operations.
+
+--------------------------------------------------
+
+Q9. A deployment fails because of incorrect Kubernetes YAML. How can this be prevented?
+
+Answer:
+- Use YAML validation.
+- Perform kubectl dry-run.
+- Use Helm lint.
+- Implement automated checks.
+- Peer review pull requests.
+
+Commands:
+kubectl apply --dry-run=client -f deploy.yaml
+helm lint chart/
+
+--------------------------------------------------
+
+Q10. Secrets are visible in Jenkins logs. How would you respond?
+
+Answer:
+- Rotate exposed credentials.
+- Remove logs if possible.
+- Use Jenkins Credentials Store.
+- Integrate Vault.
+- Restrict access permissions.
+- Audit usage history.
+
+--------------------------------------------------
+
+Q11. Docker image deployment is failing because image isn't found. What could be the reasons?
+
+Answer:
+- Incorrect image tag.
+- Failed image push.
+- Registry authentication failure.
+- Wrong registry URL.
+- Deleted image repository.
+- Network issues.
+
+--------------------------------------------------
+
+Q12. Production deployment should happen only after manager approval. How would you implement it?
+
+Answer:
+- Use Jenkins input step.
+- Configure Azure DevOps approvals.
+- Use GitLab protected environments.
+- ServiceNow change approval integration.
+
+--------------------------------------------------
+
+Q13. The application passes build but crashes after deployment. What would you check?
+
+Answer:
+- Application logs.
+- Environment variables.
+- ConfigMaps.
+- Secrets.
+- Database connectivity.
+- Resource limits.
+- Startup scripts.
+
+--------------------------------------------------
+
+Q14. How would you implement Blue-Green Deployment?
+
+Answer:
+- Create Blue environment.
+- Deploy new version on Green.
+- Run testing.
+- Switch load balancer traffic.
+- Monitor.
+- Retain Blue for rollback.
+
+Benefits:
+- Near-zero downtime.
+- Fast rollback.
+
+--------------------------------------------------
+
+Q15. How would you implement Canary Deployment?
+
+Answer:
+- Deploy new version to few users.
+- Monitor metrics.
+- Increase traffic gradually.
+- Complete deployment if stable.
+- Roll back on failures.
+
+--------------------------------------------------
+
+Q16. Your security team asks for vulnerabilities scanning before deployment. What would you add?
+
+Answer:
+- SonarQube
+- Trivy
+- Snyk
+- OWASP Dependency Check
+- Prisma Cloud
+
+Pipeline Flow:
+Code -> Build -> Scan -> Deploy
+
+--------------------------------------------------
+
+Q17. How would you automate infrastructure deployment in CI/CD?
+
+Answer:
+Pipeline stages:
+
+1. Terraform fmt
+2. Terraform validate
+3. Terraform plan
+4. Approval
+5. Terraform apply
+
+Benefits:
+- Consistency
+- Auditability
+- Version Control
+
+--------------------------------------------------
+
+Q18. Developers accidentally deploy directly to production. How do you prevent this?
+
+Answer:
+- RBAC implementation.
+- Branch protection rules.
+- GitOps approach.
+- Mandatory approvals.
+- Restrict kubectl access.
+- Separate production credentials.
+
+--------------------------------------------------
+
+Q19. Database schema changes need deployment. How do you manage them safely?
+
+Answer:
+- Use Flyway/Liquibase.
+- Version control SQL scripts.
+- Run migrations automatically.
+- Backup database.
+- Validate rollback strategy.
+
+--------------------------------------------------
+
+Q20. How do you ensure zero-downtime deployments?
+
+Answer:
+- Rolling Updates.
+- Blue-Green Deployment.
+- Canary Deployment.
+- Readiness Probes.
+- Load Balancers.
+- Multiple replicas.
+
+--------------------------------------------------
+
+Q21. One microservice deployment fails while others succeed. What would you do?
+
+Answer:
+- Check microservice logs.
+- Validate image version.
+- Verify service dependencies.
+- Check API compatibility.
+- Isolate service.
+- Rollback affected service only.
+
+--------------------------------------------------
+
+Q22. What would you do if SonarQube Quality Gate fails?
+
+Answer:
+- Stop deployment.
+- Review vulnerabilities.
+- Fix critical issues.
+- Re-run scan.
+- Obtain security approval for exceptions.
+
+--------------------------------------------------
+
+Q23. Jenkins agents are running out of disk space frequently. How do you fix it?
+
+Answer:
+- Remove old workspaces.
+- Clean Docker images.
+- Archive artifacts externally.
+- Use automated cleanup jobs.
+- Increase storage if needed.
+
+Commands:
+docker system prune -a
+jenkins workspace cleanup
+
+--------------------------------------------------
+
+Q24. Production issue occurs immediately after deployment. How would you minimize MTTR?
+
+Answer:
+- Rollback quickly.
+- Review logs.
+- Analyze monitoring alerts.
+- Identify root cause.
+- Deploy fix.
+- Update runbook.
+
+--------------------------------------------------
+
+Q25. Describe a Real-Time CI/CD Pipeline You Implemented.
+
+Answer:
+
+GitHub
+    ↓
+Webhook
+    ↓
+Jenkins Pipeline
+    ↓
+Maven Build
+    ↓
+Unit Tests
+    ↓
+SonarQube Scan
+    ↓
+Docker Build
+    ↓
+AWS ECR
+    ↓
+Update GitOps Repo
+    ↓
+ArgoCD
+    ↓
+Amazon EKS
+    ↓
+Prometheus + Grafana Monitoring
+
+Result:
+- Fully automated deployments
+- Faster release cycles
+- Zero-downtime deployments
+- Automated rollback capability
+- Improved deployment reliability
