@@ -1,0 +1,294 @@
+CI/CD Interview Questions & Answers (7 Years DevOps Experience)
+
+1. What is CI/CD?
+Answer:
+CI (Continuous Integration) is the practice of frequently merging code changes into a shared repository and validating them through automated builds and tests.
+CD (Continuous Delivery/Deployment) automates the release process so applications can be deployed quickly and reliably.
+
+2. What is the difference between Continuous Delivery and Continuous Deployment?
+Answer:
+Continuous Delivery requires manual approval before production deployment.
+Continuous Deployment automatically deploys to production after successful tests without human intervention.
+
+3. What are the main stages of a CI/CD pipeline?
+Answer:
+1. Source Code Management
+2. Build
+3. Unit Testing
+4. Code Quality Analysis
+5. Artifact Storage
+6. Deployment
+7. Integration Testing
+8. Production Release
+9. Monitoring
+
+4. Which CI/CD tools have you worked with?
+Answer:
+Jenkins, GitHub Actions, GitLab CI/CD, Azure DevOps, ArgoCD, Tekton, Bamboo, CircleCI, SonarQube, Nexus, Artifactory.
+
+5. Why is Jenkins popular for CI/CD?
+Answer:
+Jenkins is open-source, highly extensible, supports distributed builds, has thousands of plugins, and integrates with almost every DevOps tool.
+
+6. What is a Jenkins Pipeline?
+Answer:
+A Jenkins Pipeline is a suite of plugins that allows defining CI/CD workflows as code using a Jenkinsfile.
+
+7. Difference between Declarative and Scripted Pipeline?
+Answer:
+Declarative:
+- Easier syntax
+- Structured format
+- Better readability
+
+Scripted:
+- More flexible
+- Uses Groovy scripting
+- Suitable for complex workflows
+
+8. What is Jenkinsfile?
+Answer:
+Jenkinsfile is a text file stored in Git that defines the entire CI/CD pipeline using code.
+
+9. What is the benefit of Pipeline as Code?
+Answer:
+Version control, repeatability, auditing, collaboration, and easier maintenance.
+
+10. How do you trigger Jenkins jobs automatically?
+Answer:
+- Git Webhooks
+- Poll SCM
+- Scheduled Cron Jobs
+- Upstream projects
+- API Calls
+
+11. What is a webhook?
+Answer:
+A webhook is an HTTP callback that automatically notifies Jenkins whenever code is pushed to Git repositories.
+
+12. What is GitOps?
+Answer:
+GitOps is a deployment methodology where Git acts as the single source of truth for infrastructure and application deployment.
+
+13. Which GitOps tools have you used?
+Answer:
+ArgoCD, FluxCD.
+
+14. How does ArgoCD work?
+Answer:
+ArgoCD continuously monitors Git repositories and synchronizes Kubernetes clusters to match the desired state stored in Git.
+
+15. Difference between Push and Pull deployment?
+Answer:
+Push:
+CI tool pushes changes to target servers.
+
+Pull:
+Deployment tool (ArgoCD/Flux) pulls changes from Git.
+
+16. What is Blue-Green Deployment?
+Answer:
+Two identical environments exist:
+- Blue = Current production
+- Green = New version
+
+Traffic switches after validation.
+
+17. What is Canary Deployment?
+Answer:
+New version is released to a small percentage of users before full rollout.
+
+18. What is Rolling Deployment?
+Answer:
+Pods are updated gradually without downtime.
+
+19. How do you achieve Zero Downtime Deployment?
+Answer:
+Using:
+- Rolling updates
+- Load balancers
+- Readiness probes
+- Canary deployments
+- Blue-Green deployments
+
+20. What is Artifact Repository?
+Answer:
+Central place for storing build artifacts such as JAR, WAR, Docker images.
+
+Examples:
+Nexus, JFrog Artifactory, AWS ECR.
+
+21. Why use Nexus or Artifactory?
+Answer:
+To securely store, version, and distribute build artifacts.
+
+22. What is SonarQube?
+Answer:
+SonarQube performs static code analysis and identifies bugs, vulnerabilities, and code smells.
+
+23. What quality gates do you enforce?
+Answer:
+- Code coverage >80%
+- No critical vulnerabilities
+- No blocker issues
+- Maintainability threshold
+
+24. What is Shift-Left Testing?
+Answer:
+Testing earlier in the SDLC rather than waiting for deployment stages.
+
+25. What is Continuous Testing?
+Answer:
+Automated testing throughout the CI/CD pipeline.
+
+26. Explain a typical Docker CI/CD pipeline.
+Answer:
+1. Code pushed to Git
+2. Jenkins triggered
+3. Build Docker image
+4. Run tests
+5. Push image to registry
+6. Deploy to Kubernetes
+7. Validate deployment
+
+27. How do you store Docker images?
+Answer:
+AWS ECR, Docker Hub, Harbor, Nexus, JFrog Artifactory.
+
+28. How do you secure secrets in CI/CD?
+Answer:
+Using:
+- Jenkins Credentials
+- AWS Secrets Manager
+- HashiCorp Vault
+- Kubernetes Secrets
+- Azure Key Vault
+
+29. What is HashiCorp Vault?
+Answer:
+Vault securely stores and manages sensitive information like passwords, API keys, and certificates.
+
+30. How do you handle failed deployments?
+Answer:
+Using:
+- Rollbacks
+- Blue-Green deployment
+- Previous stable images
+- Kubernetes rollout undo
+
+31. How do you rollback a deployment in Kubernetes?
+Answer:
+kubectl rollout undo deployment/myapp
+
+32. What is Infrastructure as Code in CI/CD?
+Answer:
+Provisioning infrastructure automatically using code.
+
+Tools:
+Terraform, CloudFormation, ARM Templates.
+
+33. How do you integrate Terraform in CI/CD?
+Answer:
+Pipeline stages:
+- Terraform fmt
+- Terraform validate
+- Terraform plan
+- Approval
+- Terraform apply
+
+34. What is a Build Artifact?
+Answer:
+The output generated after compilation such as JAR, WAR, ZIP, Docker image.
+
+35. What is the purpose of Build Promotion?
+Answer:
+Moving tested artifacts through Dev → QA → UAT → Production.
+
+36. How do you improve CI/CD pipeline performance?
+Answer:
+- Parallel stages
+- Incremental builds
+- Test optimization
+- Caching dependencies
+- Distributed agents
+
+37. How do you monitor CI/CD pipelines?
+Answer:
+Using:
+- Jenkins Dashboard
+- Grafana
+- Prometheus
+- ELK Stack
+- CloudWatch
+
+38. What metrics do you track in CI/CD?
+Answer:
+- Build Success Rate
+- Build Duration
+- Deployment Frequency
+- Lead Time
+- MTTR
+- Change Failure Rate
+
+39. What is MTTR?
+Answer:
+Mean Time To Recovery measures how quickly services recover after a failure.
+
+40. What is Deployment Frequency?
+Answer:
+How often deployments occur in a given period.
+
+41. What is Change Failure Rate?
+Answer:
+Percentage of deployments causing incidents or rollbacks.
+
+42. What challenges have you faced in CI/CD?
+Answer:
+- Long build times
+- Environment inconsistencies
+- Failed rollouts
+- Secret management
+- Dependency issues
+
+43. How do you implement approvals in production?
+Answer:
+Using manual approval gates in Jenkins, GitLab, Azure DevOps, or ServiceNow integration.
+
+44. What is a Multi-Branch Pipeline?
+Answer:
+A Jenkins pipeline automatically created for different Git branches.
+
+45. How do you handle database changes in CI/CD?
+Answer:
+Using migration tools:
+- Flyway
+- Liquibase
+- Versioned SQL scripts
+
+46. What is Feature Toggle?
+Answer:
+A technique to enable or disable features without deployment.
+
+47. What security checks do you include in CI/CD?
+Answer:
+- SAST
+- DAST
+- Dependency Scanning
+- Container Scanning
+- Secrets Scanning
+
+48. What is SAST and DAST?
+Answer:
+SAST:
+Static Application Security Testing examines source code.
+
+DAST:
+Dynamic Application Security Testing examines a running application.
+
+49. Explain an enterprise CI/CD workflow.
+Answer:
+Developer → Git → Jenkins → SonarQube → Build Artifact → Nexus → Docker Build → ECR → Kubernetes → ArgoCD → Production → Monitoring.
+
+50. Describe a CI/CD pipeline you built in your project.
+Answer:
+Developers push code to GitHub. GitHub webhook triggers Jenkins. Jenkins performs Maven build, unit testing, SonarQube scan, Docker image creation, and pushes the image to AWS ECR. ArgoCD detects image changes from Git and deploys them to an EKS cluster using a rolling update strategy. Prometheus and Grafana monitor application health, while automated rollback is configured for failed deployments.
