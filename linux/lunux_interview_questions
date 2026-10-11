@@ -1,0 +1,360 @@
+LINUX INTERVIEW QUESTIONS & ANSWERS (Cloud DEVOPS - 7 YEARS EXPERIENCE)
+
+1. What is Linux?
+Answer: Linux is an open-source operating system widely used for servers, cloud, containers, and DevOps environments.
+
+2. Difference between Hard Link and Soft Link?
+Answer:
+Hard Link: Points to inode, cannot cross filesystems.
+Soft Link: Points to file path, can cross filesystems.
+
+Commands:
+ln file1 hardlink
+ln -s file1 softlink
+
+3. How do you check memory utilization?
+Answer:
+free -h
+top
+htop
+vmstat
+
+4. How do you check CPU utilization?
+Answer:
+top
+htop
+mpstat
+sar -u
+
+5. Difference between top, htop, and ps aux?
+Answer:
+top = Real-time monitoring
+htop = Interactive process viewer
+ps aux = Snapshot of running processes
+
+6. How do you find top CPU-consuming processes?
+Answer:
+ps aux --sort=-%cpu | head
+
+7. How do you find top memory-consuming processes?
+Answer:
+ps aux --sort=-%mem | head
+
+8. How do you check open ports?
+Answer:
+ss -tulpn
+netstat -tulpn
+lsof -i
+
+9. Difference between grep, egrep, and fgrep?
+Answer:
+grep = Basic search
+egrep = Extended regex
+fgrep = Exact string matching
+
+10. How do you search text recursively?
+Answer:
+grep -r "error" /var/log
+
+11. How do you find files in Linux?
+Answer:
+find / -name file.txt
+locate file.txt
+
+12. Difference between find and locate?
+Answer:
+find = Real-time search
+locate = Uses database, faster
+
+13. What are Linux Run Levels / Targets?
+Answer:
+Systemd targets control system state.
+
+Command:
+systemctl get-default
+
+Common targets:
+multi-user.target
+graphical.target
+rescue.target
+
+14. What is a Zombie Process?
+Answer:
+Completed process waiting for parent process to collect exit status.
+
+15. What is an Orphan Process?
+Answer:
+A process whose parent has terminated. Adopted by PID 1 (systemd).
+
+16. How do you kill a process?
+Answer:
+kill PID
+kill -9 PID
+pkill process_name
+
+17. Difference between kill, pkill, and killall?
+Answer:
+kill = PID
+pkill = Process name
+killall = Kill all matching processes
+
+18. What is Load Average?
+Answer:
+Average number of processes waiting for CPU.
+
+Command:
+uptime
+
+19. How do you check disk usage?
+Answer:
+df -h
+du -sh *
+
+20. Difference between df and du?
+Answer:
+df = Filesystem usage
+du = File/directory usage
+
+21. How do you find large files?
+Answer:
+find / -type f -size +500M
+
+22. What does Purge Old Data mean?
+Answer:
+Removing old logs, backups, temporary files, and unused data to free disk space.
+
+23. How do you check mounted filesystems?
+Answer:
+mount
+lsblk
+df -h
+
+24. What is /etc/fstab?
+Answer:
+File used for automatic mounting of filesystems during boot.
+
+25. How do you check logs?
+Answer:
+journalctl
+tail -f /var/log/messages
+tail -f /var/log/syslog
+
+26. Difference between Cron and Anacron?
+Answer:
+Cron = Runs at exact time
+Anacron = Runs missed jobs when system becomes available
+
+27. How do you schedule jobs?
+Answer:
+crontab -e
+
+Example:
+0 2 * * * /backup.sh
+
+28. Explain Linux permissions.
+Answer:
+r = Read (4)
+w = Write (2)
+x = Execute (1)
+
+Example:
+chmod 755 file.sh
+
+29. What is SUID?
+Answer:
+Runs file with owner's permissions.
+
+Command:
+chmod u+s filename
+
+30. What is SGID?
+Answer:
+Runs file with group permissions and preserves group ownership.
+
+31. What is Sticky Bit?
+Answer:
+Only file owner can delete files in shared directories.
+
+Command:
+chmod +t directory
+
+32. How do you check network connectivity?
+Answer:
+ping
+curl
+wget
+telnet
+nc
+
+33. Difference between wget and curl?
+Answer:
+wget = Download files
+curl = API testing and data transfer
+
+34. How do you troubleshoot a website not accessible?
+Answer:
+1. Check service status
+2. Check listening ports
+3. Verify firewall
+4. Check DNS
+5. Review logs
+
+Commands:
+systemctl status nginx
+ss -tulpn
+curl localhost
+
+35. What is SSH?
+Answer:
+Secure protocol used for remote server access.
+
+Command:
+ssh user@server
+
+36. How do you enable passwordless SSH?
+Answer:
+ssh-keygen
+ssh-copy-id user@server
+
+37. What is Systemd?
+Answer:
+Linux service and system manager responsible for boot process and service management.
+
+38. Common systemctl commands?
+Answer:
+systemctl start nginx
+systemctl stop nginx
+systemctl restart nginx
+systemctl status nginx
+systemctl enable nginx
+
+39. How do you monitor logs in real time?
+Answer:
+tail -f /var/log/messages
+
+40. What are Environment Variables?
+Answer:
+Variables storing system or application configuration.
+
+Examples:
+echo $PATH
+export JAVA_HOME=/opt/java
+
+=========================================
+REAL-TIME SCENARIO QUESTIONS
+=========================================
+
+41. Disk is 100% full. What will you do?
+Answer:
+df -h
+du -sh /*
+find / -type f -size +500M
+
+Actions:
+Identify large files
+Delete old logs
+Compress backups
+Extend filesystem if required
+
+42. Server is slow. How will you troubleshoot?
+Answer:
+top
+htop
+free -h
+iostat
+vmstat
+
+Check:
+CPU
+Memory
+Disk I/O
+Network
+
+43. A service is down in production. What will you do?
+Answer:
+systemctl status nginx
+journalctl -xe
+tail -100 /var/log/messages
+
+Check:
+Logs
+Dependencies
+Ports
+Recent changes
+
+44. A process is consuming 99% CPU. What will you do?
+Answer:
+top
+ps aux --sort=-%cpu
+
+Investigate process, analyze logs, restart or kill if necessary.
+
+45. Application port is not accessible.
+Answer:
+ss -tulpn
+firewall-cmd --list-all
+curl localhost:8080
+
+Check:
+Service status
+Listening port
+Firewall rules
+Security groups
+
+46. Logs are growing rapidly and disk is almost full.
+Answer:
+Configure logrotate
+Compress old logs
+Delete obsolete logs after approval
+
+47. SSH is not working. How do you troubleshoot?
+Answer:
+systemctl status sshd
+ss -tulpn | grep 22
+journalctl -u sshd
+
+Check:
+SSHD service
+Port 22
+Firewall
+Security groups
+
+48. How do you find who deleted a file?
+Answer:
+Use auditd, logs, history.
+
+Command:
+ausearch -f filename
+
+49. Users report application slowness after deployment.
+Answer:
+Compare before and after deployment.
+Check logs.
+Check CPU and memory.
+Validate database connectivity.
+Rollback if needed.
+
+50. What health checks do you perform after server reboot?
+Answer:
+uptime
+free -h
+df -h
+systemctl --failed
+ss -tulpn
+
+Verify:
+Server uptime
+Memory
+Disk
+Services
+Network
+Application availability
+
+
+INTERVIEW FORMULA FOR EVERY SCENARIO
+
+Issue → Command → Analysis → Resolution
+
+Example:
+
+"If disk utilization reaches 100%, I first verify using df -h, identify large files using du and find commands, check logs, remove unnecessary data, and if needed extend storage to restore application availability."
