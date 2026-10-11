@@ -1,1 +1,291 @@
+1. What is the difference between EC2 and Lambda?
+Answer:
+EC2 provides virtual servers where we manage OS, patching, scaling, and applications.
+Lambda is a serverless service where AWS manages the infrastructure and we only upload code.
+EC2 is suitable for long-running applications, whereas Lambda is ideal for event-driven workloads.
 
+2. What are Security Groups and NACLs?
+Answer:
+Security Group:
+Acts as a virtual firewall at the instance level.
+Stateful.
+Supports allow rules only.
+
+NACL (Network ACL):
+Works at subnet level.
+Stateless.
+Supports both allow and deny rules.
+
+3. What is a VPC?
+Answer: A VPC (Virtual Private Cloud) is a logically isolated network in AWS where we can launch resources such as EC2, RDS, and EKS with complete control over networking, 
+routing, and security.
+
+4. Difference between Public and Private Subnet?
+Answer:
+Public Subnet
+Has a route to Internet Gateway.
+Resources can directly access the internet.
+Private Subnet
+No direct route to Internet Gateway.
+Usually accesses internet through NAT Gateway.
+5. What is the use of an Internet Gateway?
+
+Answer: Internet Gateway enables communication between resources inside a VPC and the internet. Without it, public subnet resources cannot access the internet.
+
+6. What is NAT Gateway?
+
+Answer: NAT Gateway allows instances in private subnets to access the internet for updates and package downloads without exposing them to inbound internet traffic.
+
+7. Explain S3 Storage Classes.
+
+Answer:
+
+Storage Class	Use CaseStandard	Frequently accessed data
+Intelligent-Tiering	Unknown access patterns
+Standard-IA	Infrequent access
+One Zone-IA	Non-critical backups
+Glacier Instant Retrieval	Archived data with fast access
+Glacier Flexible Retrieval	Long-term archives
+Deep Archive	Very rarely accessed data
+8. What is the difference between EBS and S3?
+
+Answer:
+
+EBS	S3Block Storage	Object Storage
+Attached to EC2	Accessible via API
+Low latency	Highly scalable
+Used for OS/Application data	Used for backups and static content
+9. What is AMI?
+
+Answer: AMI (Amazon Machine Image) is a template containing OS, software, and configurations used to launch EC2 instances.
+
+10. What is Auto Scaling?
+
+Answer: Auto Scaling automatically increases or decreases EC2 instances based on metrics such as CPU utilization, memory utilization (via CloudWatch), or custom metrics.
+
+11. What is an Application Load Balancer (ALB)?
+
+Answer: ALB distributes HTTP/HTTPS traffic across multiple targets and supports:
+
+Path-based routing
+Host-based routing
+SSL termination
+WebSocket support
+12. Difference between ALB and NLB?
+
+Answer:
+
+ALB	NLBLayer 7	Layer 4
+HTTP/HTTPS traffic	TCP/UDP traffic
+Content-based routing	Ultra-high performance
+Suitable for web apps	Suitable for low latency workloads
+13. What is Route53?
+
+Answer: Route53 is AWS's managed DNS service used for:
+
+Domain registration
+DNS management
+Health checks
+Traffic routing
+14. What are Route53 Routing Policies?
+
+Answer:
+
+Simple Routing
+Weighted Routing
+Latency Routing
+Geolocation Routing
+Failover Routing
+Multi-value Answer Routing
+15. What is CloudWatch?
+
+Answer: CloudWatch is AWS monitoring service used to:
+
+Collect metrics
+Create alarms
+Monitor logs
+Trigger automated actions
+16. What is CloudTrail?
+
+Answer: CloudTrail records all AWS API activities and is mainly used for auditing, governance, compliance, and troubleshooting.
+
+17. Difference between CloudWatch and CloudTrail?
+
+Answer:
+
+CloudWatch	CloudTrailMonitoring	Auditing
+Metrics & Logs	API Calls
+Real-time alerts	Historical tracking
+18. What is IAM?
+
+Answer: IAM (Identity and Access Management) controls authentication and authorization of AWS resources using:
+
+Users
+Groups
+Roles
+Policies
+19. Difference between IAM User and IAM Role?
+
+Answer:
+
+IAM User
+Permanent credentials.
+Used by individuals.
+IAM Role
+Temporary credentials.
+Assumed by services, applications, or users.
+20. What is an Assume Role?
+
+Answer: Assume Role allows one AWS service, user, or account to temporarily obtain permissions defined in another role.
+
+21. What is AWS Organizations?
+
+Answer: AWS Organizations helps manage multiple AWS accounts centrally with:
+
+Consolidated billing
+Service Control Policies (SCP)
+Account hierarchy
+22. What are SCPs?
+
+Answer: Service Control Policies define the maximum permissions available for AWS accounts within an organization.
+
+23. What is Terraform Remote State in AWS?
+
+Answer: Terraform state is typically stored in:
+
+S3 Bucket (state file)
+DynamoDB Table (state locking)
+
+This prevents concurrent modifications.
+
+24. How do you store Terraform State Securely?
+
+Answer:
+
+S3 Versioning enabled
+Server-side encryption enabled
+DynamoDB locking
+Restricted IAM permissions
+25. What is AWS CodePipeline?
+
+Answer: CodePipeline automates CI/CD workflows by integrating:
+
+Source (GitHub/CodeCommit)
+Build (CodeBuild)
+Deploy (CodeDeploy/EKS/Lambda)
+26. What is CodeBuild?
+
+Answer: CodeBuild is a managed build service that compiles code, runs tests, and creates deployment artifacts.
+
+27. What is CodeDeploy?
+
+Answer: CodeDeploy automates deployments to:
+
+EC2
+Lambda
+ECS
+28. Explain Blue-Green Deployment.
+
+Answer: Two identical environments exist:
+
+Blue → Current production
+Green → New version
+
+Once validation succeeds, traffic is switched to Green with minimal downtime.
+
+29. What is ECS?
+
+Answer: Amazon ECS (Elastic Container Service) is AWS's container orchestration service for Docker containers.
+
+30. Difference between ECS and EKS?
+
+Answer:
+
+ECS	EKSAWS Native	Kubernetes
+Simpler	More flexible
+Less operational overhead	Standard K8s ecosystem
+31. What is Fargate?
+
+Answer: Fargate is a serverless compute engine for running containers without managing EC2 instances.
+
+32. What is EKS?
+
+Answer: Amazon EKS is a managed Kubernetes service where AWS manages the control plane while users manage worker nodes or Fargate profiles.
+
+33. How do you expose an application in EKS?
+
+Answer: Methods include:
+
+ClusterIP
+NodePort
+LoadBalancer
+Ingress Controller (ALB Ingress)
+34. What AWS Services Have You Used in DevOps Projects?
+
+Sample Answer:
+
+"I have worked extensively with VPC, EC2, IAM, ALB, Auto Scaling Groups, S3, Route53, CloudWatch, CloudTrail, Lambda, SNS, SQS, RDS, ECR, ECS, EKS, CodePipeline, CodeBuild, Secrets Manager, Systems Manager, and Terraform for infrastructure automation."
+
+35. Explain Your End-to-End CI/CD Pipeline.
+
+Answer:
+
+Developer pushes code to GitHub.
+Jenkins/GitHub Actions triggers pipeline.
+SonarQube performs code quality scan.
+Docker image is built.
+Image pushed to ECR.
+Terraform provisions infrastructure.
+Deployment happens to EKS.
+Monitoring through CloudWatch and Prometheus.
+Alerts sent through SNS/Slack.
+Real-Time Scenario Questions (Very Common)
+Q: An EC2 server is unreachable. How do you troubleshoot?
+
+Answer:
+
+Verify EC2 state.
+Check Security Group.
+Check NACL.
+Verify Route Tables.
+Review System Status Checks.
+Confirm SSH key.
+Review CloudWatch metrics.
+Check OS logs.
+Q: S3 bucket is accessible publicly. How do you secure it?
+
+Answer:
+
+Enable Block Public Access.
+Review Bucket Policy.
+Restrict IAM permissions.
+Enable encryption.
+Enable access logging.
+Q: Production EKS application is down. How do you troubleshoot?
+
+Answer:
+
+Shell
+kubectl get pods -A
+kubectl describe pod <pod-name>
+kubectl logs <pod-name>
+kubectl get events
+kubectl get svc
+kubectl get ingress
+kubectl get nodes
+
+Check:
+
+Pod status
+Node health
+Service endpoints
+Ingress configuration
+Load Balancer connectivity
+HR + Manager Round Question
+Tell me about yourself.
+
+Answer (6 Years DevOps):
+
+"I have around 6 years of experience in DevOps and Cloud engineering. My expertise includes AWS, Kubernetes, Docker, Terraform, Ansible, Jenkins, GitHub Actions, Linux, and
+Monitoring tools. I have designed and managed CI/CD pipelines, automated infrastructure provisioning using Terraform, implemented containerized workloads on EKS, and handled
+production deployments with high availability and security. Currently, I am focused on Kubernetes administration, AWS cloud operations, and infrastructure automation."
