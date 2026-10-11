@@ -364,7 +364,301 @@ Controls pod-to-pod communication like a firewall.
 4. Check events
 5. Check image and resources
 
--------------------------------------------------------------------------------===================-------------------------------------------------------
+----------------------------------------------------
+
+40. How do you troubleshoot CrashLoopBackOff?
+
+Answer:
+- Check pod logs
+  kubectl logs <pod-name>
+
+- Check previous container logs
+  kubectl logs <pod-name> --previous
+
+- Verify ConfigMaps and Secrets
+
+- Check resource limits
+
+- Validate application startup commands
+
+- Review liveness/readiness probes
+
+--------------------------------------------------
+
+41. What happens when a Node fails?
+
+Answer:
+- Node status becomes NotReady
+- Pods on that node become unavailable
+- Controller Manager detects failure
+- Scheduler starts replacement pods on healthy nodes
+- If using StatefulSets, pods are recreated maintaining identity
+
+--------------------------------------------------
+
+42. What is a Rolling Update?
+
+Answer:
+Rolling Update gradually replaces old pods with new pods without downtime.
+
+Benefits:
+- Zero/minimal downtime
+- Easy rollback
+- Controlled deployments
+
+Command:
+kubectl rollout status deployment/nginx
+
+--------------------------------------------------
+
+43. How do you rollback a deployment?
+
+Answer:
+
+View rollout history:
+kubectl rollout history deployment/nginx
+
+Rollback:
+kubectl rollout undo deployment/nginx
+
+Rollback to specific revision:
+kubectl rollout undo deployment/nginx --to-revision=2
+
+--------------------------------------------------
+
+44. What is Blue-Green Deployment?
+
+Answer:
+Two identical environments exist:
+
+Blue = Current Production
+Green = New Version
+
+Steps:
+1. Deploy new version to Green
+2. Test Green environment
+3. Switch traffic from Blue to Green
+4. Keep Blue as backup
+
+Benefits:
+- Instant rollback
+- Minimal downtime
+
+--------------------------------------------------
+
+45. What is Canary Deployment?
+
+Answer:
+A new version is released to a small percentage of users before full rollout.
+
+Example:
+- 90% traffic → Old Version
+- 10% traffic → New Version
+
+If stable:
+- Increase to 25%
+- 50%
+- 100%
+
+Benefits:
+- Reduced deployment risk
+- Early bug detection
+
+--------------------------------------------------
+
+46. What is a Sidecar Container?
+
+Answer:
+A sidecar container runs alongside the main application container within the same Pod.
+
+Common Uses:
+- Log collection (Fluentd)
+- Monitoring agents
+- Service mesh proxies (Istio Envoy)
+
+Example:
+Application Container + Log Collector Container
+
+--------------------------------------------------
+
+47. What is Kube Proxy?
+
+Answer:
+Kube Proxy runs on each node and manages network communication for Services.
+
+Responsibilities:
+- Service discovery
+- Load balancing
+- Routing traffic to pods
+
+--------------------------------------------------
+
+48. What is Helm?
+
+Answer:
+Helm is the package manager for Kubernetes.
+
+Used for:
+- Installing applications
+- Upgrading deployments
+- Managing releases
+
+Commands:
+helm install
+helm upgrade
+helm rollback
+helm uninstall
+
+--------------------------------------------------
+
+49. What is a Helm Chart?
+
+Answer:
+A Helm Chart is a collection of Kubernetes YAML templates.
+
+Contains:
+- templates/
+- values.yaml
+- Chart.yaml
+
+Benefits:
+- Reusable deployments
+- Environment-specific configurations
+- Version control
+
+--------------------------------------------------
+
+50. Explain a Real-Time Production Issue You Resolved.
+
+Answer:
+
+Issue:
+Application suddenly became unavailable after deployment.
+
+Investigation:
+1. Checked pod status
+   kubectl get pods
+
+2. Found CrashLoopBackOff
+
+3. Checked logs
+   kubectl logs <pod>
+
+4. Identified incorrect database URL in ConfigMap
+
+Resolution:
+- Updated ConfigMap
+- Restarted deployment
+- Verified connectivity
+- Monitored application health
+
+Result:
+Application recovered successfully without rollback and downtime was minimized.
+
+-----------------------------------------
+
+51. What is an Init Container?
+
+Init containers run before application containers start.
+They are used for:
+- Waiting for dependencies
+- Database checks
+- Initial setup tasks
+
+--------------------------------------------------
+
+52. What is the difference between Init Container and Sidecar?
+
+Init Container:
+- Runs once and exits
+
+Sidecar:
+- Runs alongside main container continuously
+
+--------------------------------------------------
+
+53. What is Pod Disruption Budget (PDB)?
+
+PDB defines minimum number of pods that must remain available during:
+- Node maintenance
+- Cluster upgrades
+- Voluntary disruptions
+
+Example:
+minAvailable: 2
+
+--------------------------------------------------
+
+54. What are Endpoints in Kubernetes?
+
+Endpoints are the actual Pod IPs behind a Service.
+
+Command:
+kubectl get endpoints
+
+--------------------------------------------------
+
+55. How do you check which pod a service is targeting?
+
+kubectl describe svc <service-name>
+
+or
+
+kubectl get endpoints <service-name>
+
+--------------------------------------------------
+
+56. What is RBAC?
+
+Role-Based Access Control controls who can access what in Kubernetes.
+
+Objects:
+- Role
+- ClusterRole
+- RoleBinding
+- ClusterRoleBinding
+
+--------------------------------------------------
+
+57. Difference between Role and ClusterRole?
+
+Role:
+- Namespace scope
+
+ClusterRole:
+- Entire cluster scope
+
+--------------------------------------------------
+
+58. What is ServiceAccount?
+
+A ServiceAccount provides identity to Pods for communicating with the API server.
+
+--------------------------------------------------
+
+59. What is the difference between Docker and Containerd?
+
+Docker:
+- Full container platform
+
+Containerd:
+- Lightweight container runtime
+
+Kubernetes now commonly uses containerd.
+
+--------------------------------------------------
+
+60. Explain Kubernetes Control Plane workflow.
+
+1. User executes kubectl command
+2. API Server receives request
+3. ETCD stores cluster state
+4. Scheduler selects worker node
+5. Kubelet creates pod
+6. Container runtime starts container
+7. Kube Proxy handles networking
+
+===================-------------------------------------------------------
 Most Important Scenario-Based Questions for 6+ Years
 
 1. How would you troubleshoot pods stuck in Pending state?
