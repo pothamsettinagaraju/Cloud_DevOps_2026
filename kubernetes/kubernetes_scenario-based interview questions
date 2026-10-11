@@ -1,0 +1,388 @@
+1. Pods are stuck in Pending state. How do you troubleshoot?
+
+Answer:
+Check:
+- kubectl describe pod <pod-name>
+- kubectl get events
+
+Possible Reasons:
+- Insufficient CPU/Memory
+- NodeSelector mismatch
+- Taints/Tolerations issue
+- PVC not bound
+- No available nodes
+
+Resolution:
+Identify scheduler events and fix the root cause.
+
+==================================================
+
+2. Pods are in CrashLoopBackOff. What will you do?
+
+Answer:
+1. Check logs
+   kubectl logs <pod>
+
+2. Check previous logs
+   kubectl logs <pod> --previous
+
+3. Verify:
+   - Environment Variables
+   - ConfigMap
+   - Secrets
+   - Database connectivity
+   - Startup commands
+
+Root causes usually include:
+- Application errors
+- Wrong configuration
+- Dependency failures
+
+==================================================
+
+3. Application pod is Running but application is inaccessible.
+
+Answer:
+Check layers sequentially:
+
+1. Pod status
+2. Service
+   kubectl get svc
+
+3. Endpoints
+   kubectl get endpoints
+
+4. Ingress
+5. Network Policies
+6. Application logs
+
+Most common cause:
+- Incorrect Service selector
+
+==================================================
+
+4. Service exists but no traffic reaches Pods.
+
+Answer:
+
+Check:
+
+kubectl get endpoints <service>
+
+If endpoints are empty:
+
+Likely causes:
+- Wrong labels
+- Wrong selectors
+
+Solution:
+Match Service selector labels with Pod labels.
+
+==================================================
+
+5. PVC is stuck in Pending state.
+
+Answer:
+
+Check:
+
+kubectl get pvc
+kubectl describe pvc
+
+Possible causes:
+- No matching StorageClass
+- No available Persistent Volume
+- AccessMode mismatch
+
+Fix:
+Create PV or correct StorageClass configuration.
+
+==================================================
+
+6. One Node suddenly became NotReady. What will you do?
+
+Answer:
+
+Check:
+
+kubectl get nodes
+
+Then login to node and verify:
+
+systemctl status kubelet
+
+Check:
+- Kubelet service
+- Disk space
+- Memory
+- Network
+- Container runtime
+
+Restart kubelet if required.
+
+==================================================
+
+7. CPU usage is very high in Production. How will you troubleshoot?
+
+Answer:
+
+Check:
+
+kubectl top pod
+kubectl top node
+
+Identify:
+- Resource-hungry pods
+- Memory leaks
+- Infinite loops
+
+Actions:
+- Increase resources
+- Optimize application
+- Configure HPA
+
+==================================================
+
+8. Memory usage is continuously increasing. What would you do?
+
+Answer:
+
+Check:
+- kubectl top pods
+- Application metrics
+
+Investigate:
+- Memory leaks
+- Heap dump
+- Garbage collection issues
+
+Temporary Fix:
+Increase memory limits
+
+Permanent Fix:
+Application code optimization
+
+==================================================
+
+9. Deployment rollout failed after release. What actions will you take?
+
+Answer:
+
+Check:
+
+kubectl rollout status deployment/app
+
+Investigate:
+- Pod logs
+- Events
+
+Rollback immediately:
+
+kubectl rollout undo deployment/app
+
+After rollback:
+- Root Cause Analysis
+- Fix issue
+- Re-deploy
+
+==================================================
+
+10. How do you perform a Kubernetes node maintenance activity?
+
+Answer:
+
+1. Cordon node
+
+kubectl cordon node1
+
+2. Drain node
+
+kubectl drain node1 --ignore-daemonsets
+
+3. Perform maintenance
+
+4. Bring node back
+
+kubectl uncordon node1
+
+==================================================
+
+11. ETCD storage is reaching 90%. What will you do?
+
+Answer:
+
+Check ETCD health.
+
+Actions:
+- Remove unused resources
+- Compact ETCD database
+- Defragment ETCD
+- Monitor DB growth
+
+Failure to act may impact API Server performance.
+
+==================================================
+
+12. Ingress is not routing traffic correctly.
+
+Answer:
+
+Verify:
+
+kubectl get ingress
+
+Check:
+- Hostname
+- Path rules
+- Backend service
+- Endpoints
+- Ingress Controller logs
+
+Most common cause:
+Wrong backend service name or path.
+
+==================================================
+
+13. How would you upgrade a Kubernetes cluster with zero downtime?
+
+Answer:
+
+Steps:
+
+1. Upgrade Control Plane
+2. Upgrade Worker Nodes one by one
+3. Cordon node
+4. Drain node
+5. Upgrade node
+6. Uncordon node
+7. Verify workloads
+
+This ensures application availability.
+
+==================================================
+
+14. Application suddenly cannot connect to Database.
+
+Answer:
+
+Check:
+
+- DNS resolution
+- ConfigMap
+- Secret values
+- Service endpoints
+- Network Policy
+
+Commands:
+
+kubectl exec -it <pod> -- nslookup db-service
+
+Most common issue:
+Incorrect credentials or service endpoint.
+
+==================================================
+
+15. Users report intermittent application failures.
+
+Answer:
+
+Check:
+
+- Pod restarts
+- CPU spikes
+- Memory spikes
+- Node health
+- Load Balancer metrics
+
+Commands:
+
+kubectl get pods
+kubectl top pods
+
+Focus on timing correlation.
+
+==================================================
+
+16. A namespace accidentally got deleted. What can be done?
+
+Answer:
+
+Recovery options:
+
+- Restore from ETCD backup
+- Restore manifests from Git
+- Recreate resources
+
+Best practice:
+Use GitOps and periodic ETCD backups.
+
+==================================================
+
+17. Some Pods are unable to communicate with other Pods.
+
+Answer:
+
+Verify:
+
+- Network Policies
+- CNI plugin
+- Service configuration
+- DNS resolution
+
+Common cause:
+Overly restrictive NetworkPolicy.
+
+==================================================
+
+18. ImagePullBackOff error is occurring.
+
+Answer:
+
+Check:
+
+kubectl describe pod
+
+Possible causes:
+
+- Wrong image name
+- Wrong image tag
+- Authentication issue
+- Registry unavailable
+
+Fix image reference or imagePullSecret.
+
+==================================================
+
+19. How would you secure a Production Kubernetes Cluster?
+
+Answer:
+
+Implement:
+
+- RBAC
+- Secrets
+- Network Policies
+- Pod Security Standards
+- Image Scanning
+- TLS everywhere
+- Disable anonymous access
+
+==================================================
+
+20. Tell us about a critical production issue you handled.
+
+Answer:
+
+Issue:
+Application outage immediately after deployment.
+
+Actions:
+1. Verified deployment status
+2. Checked pod logs
+3. Identified incorrect ConfigMap value
+4. Corrected configuration
+5. Restarted deployment
+6. Validated business transactions
+
+Result:
+Application restored within minutes with minimal downtime.
