@@ -1,0 +1,337 @@
+ANSIBLE INTERVIEW QUESTIONS (7+ YEARS DEVOPS)
+
+1. What is Ansible?
+
+Answer:
+Ansible is an open-source automation tool used for configuration management, application deployment, infrastructure provisioning, and orchestration. It is agentless and uses SSH for communication.
+
+2. Why do DevOps teams prefer Ansible?
+
+Answer:
+- Agentless architecture
+- Easy YAML syntax
+- Uses SSH
+- Fast deployment
+- Easy integration with CI/CD
+- Infrastructure as Code support
+
+3. What are Ansible Playbooks?
+
+Answer:
+Playbooks are YAML files that contain automation tasks executed on managed hosts.
+
+4. What is an Inventory in Ansible?
+
+Answer:
+Inventory is a file that contains the list of managed hosts and host groups.
+
+5. Difference between Static and Dynamic Inventory?
+
+Answer:
+Static Inventory:
+- Manual host definitions
+- Suitable for small environments
+
+Dynamic Inventory:
+- Automatically fetches hosts from cloud providers like AWS/Azure
+- Suitable for dynamic environments
+
+6. What is become: true?
+
+Answer:
+It is used for privilege escalation and executes tasks with sudo/root privileges.
+
+7. What are Ansible Modules?
+
+Answer:
+Modules are reusable units that perform specific tasks such as package installation, service management, file operations, and user management.
+
+8. Difference between command and shell module?
+
+Answer:
+Command:
+- Does not support shell operators
+- More secure
+
+Shell:
+- Supports pipes, redirects, variables
+- Executes through shell
+
+9. What is Idempotency in Ansible?
+
+Answer:
+Idempotency means running the same playbook multiple times produces the same result without making unnecessary changes.
+
+10. What is Ansible Galaxy?
+
+Answer:
+Ansible Galaxy is a repository used to share and download reusable Ansible Roles.
+
+11. What are Roles in Ansible?
+
+Answer:
+Roles provide a structured way to organize tasks, variables, templates, handlers, and files for reusability.
+
+12. Why use Roles?
+
+Answer:
+- Reusability
+- Better organization
+- Easier maintenance
+- Standardized deployments
+
+13. What is a Handler?
+
+Answer:
+Handlers are tasks that run only when notified by another task after a change occurs.
+
+14. Difference between vars and defaults?
+
+Answer:
+Defaults:
+- Lowest priority
+- Easily overridden
+
+Vars:
+- Higher priority
+- Difficult to override
+
+15. What is Ansible Vault?
+
+Answer:
+Ansible Vault encrypts sensitive data such as passwords, API keys, and secrets.
+
+16. How do you store secrets securely?
+
+Answer:
+Using Ansible Vault, AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault.
+
+17. How do you execute a playbook?
+
+Answer:
+ansible-playbook -i inventory playbook.yml
+
+18. What is Check Mode?
+
+Answer:
+Check Mode performs a dry run and shows what changes would occur without applying them.
+
+19. What is Dry Run?
+
+Answer:
+Dry Run is another name for Check Mode.
+
+20. What is the purpose of Tags?
+
+Answer:
+Tags allow execution of specific tasks within a playbook.
+
+21. What is Register in Ansible?
+
+Answer:
+Register stores command or task output into a variable for later use.
+
+22. What are Facts in Ansible?
+
+Answer:
+Facts are system information collected from managed hosts such as OS type, IP address, hostname, memory, and CPU details.
+
+23. How do you disable fact gathering?
+
+Answer:
+gather_facts: false
+
+24. Difference between include_tasks and import_tasks?
+
+Answer:
+import_tasks:
+- Static
+- Loaded before execution
+
+include_tasks:
+- Dynamic
+- Loaded during runtime
+
+25. What is a Template in Ansible?
+
+Answer:
+Templates use Jinja2 syntax to dynamically generate configuration files.
+
+26. What is Jinja2?
+
+Answer:
+Jinja2 is the templating engine used for variables, loops, conditions, and dynamic content generation.
+
+27. What are Conditionals in Ansible?
+
+Answer:
+Conditionals use "when" statements to execute tasks based on specific conditions.
+
+28. What are Loops in Ansible?
+
+Answer:
+Loops execute the same task multiple times with different values.
+
+29. Explain Ansible Architecture.
+
+Answer:
+- Control Node
+- Inventory
+- Playbooks
+- Modules
+- Managed Nodes
+- SSH Connectivity
+
+30. How do you troubleshoot failed playbooks?
+
+Answer:
+- Check inventory
+- Verify SSH connectivity
+- Use verbose mode (-vvv)
+- Validate YAML syntax
+- Review logs
+
+31. What is an Ad-Hoc Command?
+
+Answer:
+A one-time command executed directly without creating a playbook.
+
+Example:
+ansible all -m ping
+
+32. What is Dynamic Inventory?
+
+Answer:
+Inventory automatically populated from cloud environments such as AWS EC2, Azure VM, or GCP instances.
+
+33. What is Ansible Pull?
+
+Answer:
+Managed nodes pull configuration from a Git repository instead of being pushed from the control node.
+
+34. What is Ansible Push?
+
+Answer:
+Default Ansible behavior where the control node pushes configurations to managed hosts.
+
+35. What is the package module?
+
+Answer:
+A generic package management module that works across multiple Linux distributions.
+
+36. What is delegate_to?
+
+Answer:
+delegate_to allows a task to execute on another host instead of the target host.
+
+37. What is run_once?
+
+Answer:
+Executes a task only once regardless of the number of target hosts.
+
+38. What is serial?
+
+Answer:
+Serial allows execution of tasks on hosts in batches.
+
+Example:
+serial: 5
+
+39. What is strategy: free?
+
+Answer:
+Allows hosts to execute tasks independently without waiting for other hosts.
+
+40. How do you validate playbook syntax?
+
+Answer:
+ansible-playbook playbook.yml --syntax-check
+
+----------------------------------------------------
+REAL-TIME DEVOPS SCENARIO QUESTIONS
+----------------------------------------------------
+
+41. How do you deploy an application to 100 servers with zero downtime?
+
+Answer:
+Use rolling deployment with serial batches and load balancer health checks.
+
+42. How do you restart a service only when configuration changes?
+
+Answer:
+Use handlers triggered by notify.
+
+43. How do you manage Dev, QA, and Prod environments?
+
+Answer:
+Use separate inventory files and environment-specific group variables.
+
+44. How do you install packages on both Ubuntu and RedHat using one playbook?
+
+Answer:
+Use the package module which automatically selects the correct package manager.
+
+45. How do you integrate Ansible with Jenkins?
+
+Answer:
+Jenkins pipeline triggers ansible-playbook commands during deployment stages.
+
+46. How do you manage secrets in CI/CD?
+
+Answer:
+Use:
+- Ansible Vault
+- Jenkins Credentials
+- AWS Secrets Manager
+- Azure Key Vault
+
+47. How do you patch 500 servers using Ansible?
+
+Answer:
+- Create patch playbook
+- Use batches with serial
+- Validate health checks
+- Generate reports
+
+48. How do you rollback a failed deployment?
+
+Answer:
+- Redeploy previous artifact
+- Restore configuration backups
+- Switch traffic back using load balancer
+
+49. Describe a real Ansible project you worked on.
+
+Answer:
+Implemented automated server provisioning, package installation, security hardening, application deployment, and patching for 300+ Linux servers through Jenkins and Ansible, reducing manual effort by over 80%.
+
+50. Why is Ansible important for a Senior DevOps Engineer?
+
+Answer:
+Ansible enables automation of infrastructure, application deployment, server management, patching, compliance, and configuration management, improving reliability and reducing human errors.
+
+KEY COMMANDS
+
+ansible all -m ping
+
+ansible-playbook -i inventory site.yml
+
+ansible-playbook site.yml --check
+
+ansible-playbook site.yml --syntax-check
+
+ansible-playbook site.yml --tags nginx
+
+ansible-playbook site.yml -vvv
+
+ansible-vault create secrets.yml
+
+ansible-galaxy install geerlingguy.nginx
+
+ansible-inventory --list
+
+ansible localhost -m setup
+
+ansible-playbook site.yml --limit web
+
+ansible-playbook site.yml --start-at-task="Install Nginx"
