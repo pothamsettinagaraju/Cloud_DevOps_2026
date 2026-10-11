@@ -1,0 +1,311 @@
+1. How do you use Git in a CI/CD pipeline?
+
+Answer:
+Git acts as the source of truth. Any code commit or pull request triggers automated CI/CD pipelines in Jenkins, GitHub Actions, GitLab CI, Azure DevOps, or ArgoCD for build, test, security scans, and deployments.
+
+--------------------------------------------------
+
+2. What branching strategy have you used in real projects?
+
+Answer:
+I have worked with:
+- Feature Branching
+- GitFlow
+- Trunk-Based Development
+
+For fast DevOps delivery, Trunk-Based Development is preferred because it reduces long-lived branches and merge conflicts.
+
+--------------------------------------------------
+
+3. How do you protect the main branch in production?
+
+Answer:
+- Enable branch protection rules
+- Mandatory Pull Requests
+- Code Reviews
+- CI Checks before merge
+- Restrict force-pushes
+- Restrict direct commits
+
+--------------------------------------------------
+
+4. A developer committed AWS keys into Git. What would you do?
+
+Answer:
+1. Revoke the exposed keys immediately.
+2. Generate new credentials.
+3. Remove secrets from Git history using:
+   git filter-repo
+   or BFG Repo Cleaner.
+4. Scan repositories using Git Secrets or TruffleHog.
+5. Store secrets in Vault/Secrets Manager.
+
+--------------------------------------------------
+
+5. How do you rollback a failed production deployment using Git?
+
+Answer:
+Using tags or previous stable commits.
+
+Example:
+git checkout v1.5.0
+
+or
+
+git revert <commit-id>
+
+Then trigger deployment pipeline with stable code.
+
+--------------------------------------------------
+
+6. How do you identify who introduced a bug?
+
+Answer:
+Commands:
+
+git blame filename
+
+git log
+
+git bisect
+
+Git bisect helps identify the exact commit causing the issue.
+
+--------------------------------------------------
+
+7. A release failed after deployment. How do you investigate?
+
+Answer:
+1. Check deployed Git commit.
+2. Compare with previous successful deployment.
+3. Review recent commits.
+4. Check CI/CD logs.
+5. Validate application logs.
+6. Rollback if required.
+
+--------------------------------------------------
+
+8. How do you handle merge conflicts in large teams?
+
+Answer:
+- Frequent rebasing
+- Small Pull Requests
+- Daily integration
+- Feature Branch strategy
+- Early code reviews
+
+--------------------------------------------------
+
+9. What is your Git workflow during production hotfixes?
+
+Answer:
+1. Create hotfix branch from production.
+2. Fix issue.
+3. Validate in staging.
+4. Raise PR.
+5. Merge to main.
+6. Tag release.
+7. Deploy through CI/CD.
+
+--------------------------------------------------
+
+10. How do you trigger Jenkins automatically from Git?
+
+Answer:
+Using:
+- GitHub Webhooks
+- GitLab Webhooks
+- Bitbucket Webhooks
+
+Whenever code is pushed, Jenkins starts automatically.
+
+--------------------------------------------------
+
+11. Why do DevOps teams prefer SSH over HTTPS?
+
+Answer:
+SSH is preferred because:
+- More secure
+- No password prompts
+- Easy automation
+- Better for CI/CD pipelines
+
+--------------------------------------------------
+
+12. How do you manage release versions in Git?
+
+Answer:
+Using Tags.
+
+Example:
+
+git tag -a v2.0 -m "Production Release"
+git push origin v2.0
+
+--------------------------------------------------
+
+13. Explain a real Git recovery scenario.
+
+Answer:
+A developer accidentally deleted a branch.
+
+Recovery:
+git reflog
+
+Find commit hash.
+
+git checkout -b recovered-branch <commit-id>
+
+Branch restored successfully.
+
+--------------------------------------------------
+
+14. What Git best practices do you follow as a DevOps Engineer?
+
+Answer:
+- Pull Request reviews
+- Protected branches
+- Small commits
+- Meaningful commit messages
+- Release tagging
+- No direct production commits
+- Secret scanning
+- Automated CI validation
+
+--------------------------------------------------
+
+15. How do you manage Infrastructure as Code using Git?
+
+Answer:
+Terraform, Kubernetes YAMLs, Helm Charts, and Ansible Playbooks are stored in Git repositories.
+
+Benefits:
+- Version Control
+- Auditability
+- Rollback capability
+- Collaboration
+- GitOps implementation
+
+--------------------------------------------------
+
+16. How does Git integrate with ArgoCD?
+
+Answer:
+ArgoCD continuously monitors Git repositories.
+
+When Git changes:
+1. ArgoCD detects change.
+2. Syncs Kubernetes manifests.
+3. Deploys automatically.
+
+Git becomes the single source of truth.
+
+--------------------------------------------------
+
+17. What is GitOps?
+
+Answer:
+GitOps is a deployment methodology where Git repositories store the desired state of infrastructure and applications.
+
+Changes are made through Git commits and automatically applied by tools like ArgoCD or Flux.
+
+--------------------------------------------------
+
+18. How do you secure Git repositories?
+
+Answer:
+- RBAC
+- MFA
+- Protected branches
+- Secret scanning
+- Signed commits
+- Least privilege access
+- Code reviews
+
+--------------------------------------------------
+
+19. A deployment pipeline suddenly started failing after code merge. What is your approach?
+
+Answer:
+1. Identify merged commit.
+2. Review PR changes.
+3. Check pipeline logs.
+4. Compare with previous successful build.
+5. Revert problematic commit if necessary.
+
+--------------------------------------------------
+
+20. What are the most common Git commands used daily by a DevOps Engineer?
+
+Answer:
+
+git clone
+git pull
+git fetch
+git checkout
+git switch
+git branch
+git merge
+git rebase
+git cherry-pick
+git stash
+git log
+git diff
+git tag
+git revert
+git reset
+git reflog
+git push
+
+--------------------------------------------------
+
+21. Difference between Revert and Reset in Production?
+
+Answer:
+git revert:
+- Safe for shared branches
+- Creates new commit
+
+git reset:
+- Rewrites history
+- Risky in production branches
+
+In production, prefer git revert.
+
+--------------------------------------------------
+
+22. Why is Rebase commonly used in DevOps projects?
+
+Answer:
+Rebase creates a clean linear history and makes troubleshooting deployment issues easier.
+
+--------------------------------------------------
+
+23. How do you handle multiple environment configurations in Git?
+
+Answer:
+Separate folders or branches:
+
+dev/
+qa/
+uat/
+prod/
+
+or use Helm values files and environment-specific configurations.
+
+--------------------------------------------------
+
+24. What happens when two engineers modify the same file?
+
+Answer:
+Git creates a merge conflict if automatic merging is not possible.
+
+The conflict must be resolved manually before merging.
+
+--------------------------------------------------
+
+25. What Git-related interview answer shows senior DevOps experience?
+
+Answer:
+"As a DevOps Engineer, I treat Git as the single source of truth for applications, infrastructure, Kubernetes manifests, Terraform code, and CI/CD pipelines. I enforce branching standards, protected branches, automated 
+validations, release tagging, rollback mechanisms, and GitOps practices to ensure reliable and auditable deployments."
