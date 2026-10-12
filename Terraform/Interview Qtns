@@ -20,6 +20,8 @@ terraform destroy   -> Deletes infrastructure.
 
 Answer:
 Terraform state is a file that keeps track of the real infrastructure resources Terraform manages. It maps Terraform configurations to actual resources.
+or 
+Terraform State is the single source of truth that Terraform uses to know what infrastructure already exists and what changes need to be made. it is in json format
 
 Default file:
 terraform.tfstate
@@ -55,7 +57,7 @@ AWS DynamoDB lock table.
 6. What is a Terraform Provider?
 
 Answer:
-Providers are plugins that allow Terraform to interact with platforms such as AWS, Azure, GCP, Kubernetes, GitHub, etc.
+Providers are external plugins that allow Terraform to interact with platforms such as AWS, Azure, GCP, Kubernetes, GitHub, etc.
 
 Example:
 provider "aws" {
@@ -67,7 +69,8 @@ provider "aws" {
 7. What is a Resource in Terraform?
 
 Answer:
-Resources represent infrastructure objects managed by Terraform.
+Resources represent infrastructure objects managed by Terraform,such as an EC2 instance, S3 bucket, Azure database, GCP VM, or even a local file.
+Resources are defined in .tf files using HCL and are created, updated, or deleted by Terraform. 
 
 Example:
 resource "aws_instance" "web" {
@@ -81,6 +84,8 @@ resource "aws_instance" "web" {
 
 Answer:
 Variables are used to parameterize configurations and make code reusable.
+or
+Input variables are used to make Terraform configurations reusable and flexible by allowing values to be supplied dynamically instead of hardcoding them in configuration files. 
 
 Example:
 variable "instance_type" {}
@@ -91,6 +96,7 @@ variable "instance_type" {}
 
 Answer:
 Outputs expose information after deployment.
+extra---similar to return value in standard programming language
 
 Example:
 output "public_ip" {
@@ -103,6 +109,7 @@ output "public_ip" {
 
 Answer:
 Modules are reusable Terraform components that help organize and standardize infrastructure code.
+or A Terraform module is a reusable collection of Terraform configuration files. It helps avoid code duplication and makes infrastructure management easier.
 
 Benefits:
 - Reusability
@@ -119,6 +126,8 @@ Main Terraform configuration executed directly.
 
 Child Module:
 Called from another module for reuse.
+or
+it only excutes when invoked by a parent module via a module block 
 
 ----------------------------------------------------------------
 
@@ -154,13 +163,17 @@ It updates Terraform state to match the actual infrastructure.
 
 Answer:
 Drift occurs when someone manually changes infrastructure outside Terraform. Terraform detects drift during plan or refresh.
-
+i didn't undertand this manam state file ni manual ga changes cheyatam uh dhini meaning
 ----------------------------------------------------------------
 
 17. What is terraform taint?
 
 Answer:
 Marks a resource for recreation during the next apply.
+or
+Terraform taint is used when a resource is in an undesirable state and needs to be destroyed and recreated during the next terraform apply. 
+
+
 
 Example:
 terraform taint aws_instance.web
@@ -171,6 +184,9 @@ terraform taint aws_instance.web
 
 Answer:
 Used to bring existing infrastructure under Terraform management without recreating it.
+or 
+Terraform Import, which is used when a resource already exists in the cloud but is not managed by Terraform. 
+
 
 Example:
 terraform import aws_instance.web i-123456
@@ -209,12 +225,28 @@ depends_on
 Answer:
 It explicitly defines resource dependencies when Terraform cannot determine them automatically.
 
+painadhi ok na lekapothe kindhadha,because kinhdadhi aithe rendu cover avuthai
+Difference between Implicit and Explicit Dependency? 
+Implicit Dependency :
+Terraform automatically detects it
+Uses references
+Preferred approach 
+
+Explicit Dependency 
+User specifies it manually 
+Uses depends_on 
+Used only when necessary 
+ 
+
+
 ----------------------------------------------------------------
 
 22. What is a Data Source?
 
 Answer:
 Data sources fetch information from existing resources without creating them.
+or 
+A Data Source in Terraform allows Terraform to read information from resources that already exist or are created outside Terraform's management. Data sources are declared using the data block and are used in a read-only manner. 
 
 Example:
 data "aws_vpc" "default" {}
@@ -245,6 +277,13 @@ prod
 Commands:
 terraform workspace new dev
 terraform workspace select dev
+
+Subcommands: 
+     delete    Delete a workspace 
+     list      List Workspaces 
+     new       Create a new workspace 
+     select    Select a workspace 
+     show      Show the name of the current workspace 
 
 ----------------------------------------------------------------
 
@@ -289,13 +328,13 @@ Checks configuration syntax and validates Terraform code before deployment.
 
 ----------------------------------------------------------------
 
-29. What is terraform output?
+29. What is the difference between terraform validate and terraform plan? 
+Validate 
+• Checks syntax only. 
+• No infrastructure check. 
+Plan 
+• Checks infrastructure and shows proposed changes. 
 
-Answer:
-Displays output values generated by Terraform.
-
-Example:
-terraform output
 
 ----------------------------------------------------------------
 
@@ -309,7 +348,7 @@ Using:
 - Separate modules
 
 ----------------------------------------------------------------
-
+--need to check from here
 31. Explain Terraform Lifecycle Rules.
 
 Answer:
