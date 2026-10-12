@@ -1,0 +1,515 @@
+1. What is Terraform?
+
+Answer:
+Terraform is an Infrastructure as Code (IaC) tool developed by HashiCorp that allows you to provision and manage infrastructure using declarative configuration files. It supports multiple cloud providers like AWS, Azure, and GCP.
+
+----------------------------------------------------------------
+
+2. What are the main Terraform workflow commands?
+
+Answer:
+terraform init      -> Initializes the working directory.
+terraform validate  -> Validates configuration files.
+terraform plan      -> Shows execution plan.
+terraform apply     -> Creates/updates infrastructure.
+terraform destroy   -> Deletes infrastructure.
+
+----------------------------------------------------------------
+
+3. What is Terraform State?
+
+Answer:
+Terraform state is a file that keeps track of the real infrastructure resources Terraform manages. It maps Terraform configurations to actual resources.
+
+Default file:
+terraform.tfstate
+
+----------------------------------------------------------------
+
+4. Why should Terraform state be stored remotely?
+
+Answer:
+Remote state provides:
+- Team collaboration
+- State locking
+- Backup and recovery
+- Security
+
+Example:
+S3 + DynamoDB (AWS)
+Azure Storage Account
+Terraform Cloud
+
+----------------------------------------------------------------
+
+5. What is state locking?
+
+Answer:
+State locking prevents multiple users from modifying the state file simultaneously, avoiding corruption and infrastructure conflicts.
+
+Example:
+AWS DynamoDB lock table.
+
+----------------------------------------------------------------
+
+6. What is a Terraform Provider?
+
+Answer:
+Providers are plugins that allow Terraform to interact with platforms such as AWS, Azure, GCP, Kubernetes, GitHub, etc.
+
+Example:
+provider "aws" {
+  region = "us-east-1"
+}
+
+----------------------------------------------------------------
+
+7. What is a Resource in Terraform?
+
+Answer:
+Resources represent infrastructure objects managed by Terraform.
+
+Example:
+resource "aws_instance" "web" {
+  ami = "ami-12345"
+  instance_type = "t2.micro"
+}
+
+----------------------------------------------------------------
+
+8. What are Variables in Terraform?
+
+Answer:
+Variables are used to parameterize configurations and make code reusable.
+
+Example:
+variable "instance_type" {}
+
+----------------------------------------------------------------
+
+9. What are Outputs?
+
+Answer:
+Outputs expose information after deployment.
+
+Example:
+output "public_ip" {
+  value = aws_instance.web.public_ip
+}
+
+----------------------------------------------------------------
+
+10. What are Modules?
+
+Answer:
+Modules are reusable Terraform components that help organize and standardize infrastructure code.
+
+Benefits:
+- Reusability
+- Maintainability
+- Consistency
+
+----------------------------------------------------------------
+
+11. Difference between Root Module and Child Module?
+
+Answer:
+Root Module:
+Main Terraform configuration executed directly.
+
+Child Module:
+Called from another module for reuse.
+
+----------------------------------------------------------------
+
+12. What is terraform plan?
+
+Answer:
+terraform plan shows changes Terraform will make before applying them. It helps review infrastructure modifications safely.
+
+----------------------------------------------------------------
+
+13. What is terraform apply?
+
+Answer:
+terraform apply executes the changes identified in the execution plan and creates/modifies resources.
+
+----------------------------------------------------------------
+
+14. What is terraform destroy?
+
+Answer:
+terraform destroy removes all infrastructure resources managed by Terraform.
+
+----------------------------------------------------------------
+
+15. What is terraform refresh?
+
+Answer:
+It updates Terraform state to match the actual infrastructure.
+
+----------------------------------------------------------------
+
+16. What is Drift Detection?
+
+Answer:
+Drift occurs when someone manually changes infrastructure outside Terraform. Terraform detects drift during plan or refresh.
+
+----------------------------------------------------------------
+
+17. What is terraform taint?
+
+Answer:
+Marks a resource for recreation during the next apply.
+
+Example:
+terraform taint aws_instance.web
+
+----------------------------------------------------------------
+
+18. What is terraform import?
+
+Answer:
+Used to bring existing infrastructure under Terraform management without recreating it.
+
+Example:
+terraform import aws_instance.web i-123456
+
+----------------------------------------------------------------
+
+19. What is the difference between count and for_each?
+
+Answer:
+
+count:
+- Uses numeric index.
+- Best for identical resources.
+
+for_each:
+- Uses keys.
+- Better for unique resources.
+
+----------------------------------------------------------------
+
+20. Explain Terraform Dependency Management.
+
+Answer:
+Terraform automatically detects dependencies through references.
+
+Example:
+EC2 depends on Security Group.
+
+Manual dependency:
+depends_on
+
+----------------------------------------------------------------
+
+21. What is depends_on?
+
+Answer:
+It explicitly defines resource dependencies when Terraform cannot determine them automatically.
+
+----------------------------------------------------------------
+
+22. What is a Data Source?
+
+Answer:
+Data sources fetch information from existing resources without creating them.
+
+Example:
+data "aws_vpc" "default" {}
+
+----------------------------------------------------------------
+
+23. How do you manage secrets in Terraform?
+
+Answer:
+- Use AWS Secrets Manager
+- Azure Key Vault
+- HashiCorp Vault
+- Environment Variables
+- Avoid hardcoding secrets
+
+----------------------------------------------------------------
+
+24. What is Terraform Workspace?
+
+Answer:
+Workspaces enable management of multiple environments using the same code.
+
+Example:
+dev
+qa
+prod
+
+Commands:
+terraform workspace new dev
+terraform workspace select dev
+
+----------------------------------------------------------------
+
+25. What are Terraform Backends?
+
+Answer:
+Backends determine where Terraform stores state.
+
+Examples:
+- S3 Backend
+- AzureRM Backend
+- GCS Backend
+- Terraform Cloud
+
+----------------------------------------------------------------
+
+26. Difference between local and remote state?
+
+Answer:
+
+Local State:
+Stored on developer machine.
+
+Remote State:
+Stored centrally and shared across teams.
+
+Remote state is preferred in production.
+
+----------------------------------------------------------------
+
+27. What is terraform fmt?
+
+Answer:
+Formats Terraform code according to standard style guidelines.
+
+----------------------------------------------------------------
+
+28. What is terraform validate?
+
+Answer:
+Checks configuration syntax and validates Terraform code before deployment.
+
+----------------------------------------------------------------
+
+29. What is terraform output?
+
+Answer:
+Displays output values generated by Terraform.
+
+Example:
+terraform output
+
+----------------------------------------------------------------
+
+30. How can Terraform manage multiple environments?
+
+Answer:
+Using:
+- Workspaces
+- Separate state files
+- Separate variable files
+- Separate modules
+
+----------------------------------------------------------------
+
+31. Explain Terraform Lifecycle Rules.
+
+Answer:
+Lifecycle rules customize resource behavior.
+
+Options:
+create_before_destroy
+prevent_destroy
+ignore_changes
+
+----------------------------------------------------------------
+
+32. What does create_before_destroy do?
+
+Answer:
+Creates a new resource first and destroys the old one later, minimizing downtime.
+
+----------------------------------------------------------------
+
+33. What does prevent_destroy do?
+
+Answer:
+Prevents accidental deletion of critical resources.
+
+----------------------------------------------------------------
+
+34. What does ignore_changes do?
+
+Answer:
+Ignores selected attribute changes made outside Terraform.
+
+----------------------------------------------------------------
+
+35. What is Terraform Cloud?
+
+Answer:
+A managed Terraform service providing:
+- Remote state storage
+- State locking
+- Collaboration
+- Policy management
+- CI/CD integration
+
+----------------------------------------------------------------
+
+36. How do you handle Terraform code reviews?
+
+Answer:
+- Use Git workflows
+- Review terraform plan output
+- Pull Requests
+- Automated validation
+- Security scanning
+
+----------------------------------------------------------------
+
+37. How do you integrate Terraform with CI/CD?
+
+Answer:
+Typical pipeline:
+Git Push
+→ Terraform Init
+→ Validate
+→ Plan
+→ Approval
+→ Apply
+
+Tools:
+Jenkins
+Azure DevOps
+GitHub Actions
+GitLab CI
+
+----------------------------------------------------------------
+
+38. What is Terraform Registry?
+
+Answer:
+A repository of Terraform providers and reusable modules maintained by HashiCorp and the community.
+
+----------------------------------------------------------------
+
+39. How do you secure Terraform State Files?
+
+Answer:
+- Encryption at rest
+- Restricted access
+- Remote backend
+- IAM roles
+- Secret management tools
+
+----------------------------------------------------------------
+
+40. What is the difference between Terraform and CloudFormation?
+
+Answer:
+Terraform:
+- Multi-cloud
+- Open source
+- Large provider ecosystem
+
+CloudFormation:
+- AWS only
+- Native AWS service
+
+----------------------------------------------------------------
+
+41. Scenario: Terraform Apply Failed Midway. What Would You Do?
+
+Answer:
+- Review error logs
+- Check state file
+- Run terraform refresh
+- Fix issue
+- Re-run terraform apply
+- Import resources if required
+
+----------------------------------------------------------------
+
+42. Scenario: A Resource Was Deleted Manually From AWS.
+
+Answer:
+Terraform detects drift.
+Run:
+terraform plan
+
+Terraform proposes recreation.
+Apply changes to restore resource.
+
+----------------------------------------------------------------
+
+43. Scenario: Team Members Overwrite Each Other's Changes.
+
+Answer:
+Use:
+- Remote state
+- State locking
+- Git branching strategy
+- Pull requests
+
+----------------------------------------------------------------
+
+44. Scenario: Need Same Infrastructure in Dev, QA, Prod.
+
+Answer:
+Create reusable modules and use workspaces or separate tfvars files for each environment.
+
+----------------------------------------------------------------
+
+45. Scenario: EC2 Creation Depends on Security Group.
+
+Answer:
+Terraform normally detects dependency automatically through references.
+If needed use:
+depends_on
+
+----------------------------------------------------------------
+
+46. Scenario: Secret Keys Found in Terraform Code.
+
+Answer:
+Immediately:
+- Rotate secrets
+- Remove from code
+- Store in Secrets Manager/Vault
+- Update Git history if needed
+
+----------------------------------------------------------------
+
+47. Scenario: Minimize Downtime During Resource Replacement.
+
+Answer:
+Use lifecycle block:
+create_before_destroy = true
+
+----------------------------------------------------------------
+
+48. Scenario: Terraform State File Gets Corrupted.
+
+Answer:
+- Restore from backend versioning
+- Recover backup state
+- Verify resources
+- Re-run plan
+
+----------------------------------------------------------------
+
+49. Scenario: Existing AWS Resources Need Terraform Management.
+
+Answer:
+Use terraform import to bring resources under Terraform control without recreating them.
+
+----------------------------------------------------------------
+
+50. Scenario: Production Apply Needs Approval Before Execution.
+
+Answer:
+Implement CI/CD workflow:
+terraform plan
+→ Manual Approval
+→ terraform apply
+
+This prevents unintended infrastructure changes in production.
