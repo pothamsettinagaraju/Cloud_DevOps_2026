@@ -1,1 +1,405 @@
+1. What is Docker?
 
+Docker is a containerization platform that packages applications and their dependencies into containers, ensuring consistency across development, testing, and production environments.
+
+
+--------------------------------------------------
+
+2. What is the difference between a Container and a Virtual Machine?
+
+Container:
+- Shares host OS kernel
+- Lightweight
+- Starts in seconds
+- Uses fewer resources
+
+VM:
+- Has its own OS
+- Heavyweight
+- Takes longer to start
+- Consumes more resources
+
+--------------------------------------------------
+
+3. What are the main Docker components?
+
+- Docker Engine
+- Docker Daemon (dockerd)
+- Docker CLI
+- Docker Registry
+- Docker Images
+- Docker Containers
+
+--------------------------------------------------
+
+4. What is a Docker Image?
+
+A Docker image is a read-only template containing application code, runtime, libraries, and dependencies required to create a container.
+
+--------------------------------------------------
+
+5. What is a Docker Container?
+
+A running instance of a Docker image.
+
+--------------------------------------------------
+
+6. Difference between Docker Image and Container?
+
+Image:
+- Template
+- Static
+- Read-only
+
+Container:
+- Running instance of image
+- Dynamic
+- Read-write layer
+
+--------------------------------------------------
+
+7. What is Docker Hub?
+
+Docker Hub is a public registry used to store and share Docker images.
+
+--------------------------------------------------
+
+8. How do you list running containers?
+
+docker ps
+
+--------------------------------------------------
+
+9. How do you list all containers including stopped ones?
+
+docker ps -a
+
+--------------------------------------------------
+
+10. How do you list Docker images?
+
+docker images
+
+--------------------------------------------------
+
+11. How do you create and run a container?
+
+docker run -d --name nginx-container nginx
+
+--------------------------------------------------
+
+12. What is the purpose of Dockerfile?
+
+Dockerfile is a set of instructions used to build Docker images automatically.
+
+--------------------------------------------------
+
+13. Common Dockerfile Instructions?
+
+FROM
+RUN
+COPY
+ADD
+WORKDIR
+ENV
+EXPOSE
+CMD
+ENTRYPOINT
+
+--------------------------------------------------
+
+14. Difference between CMD and ENTRYPOINT?
+
+CMD:
+- Provides default arguments
+- Can be overridden
+
+ENTRYPOINT:
+- Defines main executable
+- Harder to override
+
+--------------------------------------------------
+
+15. Difference between COPY and ADD?
+
+COPY:
+- Copies local files
+
+ADD:
+- Copies files
+- Can extract tar files
+- Supports URL sources
+
+COPY is preferred.
+
+--------------------------------------------------
+
+16. What is Docker Registry?
+
+A storage system for Docker images.
+
+Examples:
+- Docker Hub
+- AWS ECR
+- Azure ACR
+- Harbor
+
+--------------------------------------------------
+
+17. How do you build a Docker image?
+
+docker build -t myapp:v1 .
+
+--------------------------------------------------
+
+18. How do you stop a container?
+
+docker stop <container_id>
+
+--------------------------------------------------
+
+19. How do you remove a container?
+
+docker rm <container_id>
+
+--------------------------------------------------
+
+20. How do you remove an image?
+
+docker rmi <image_id>
+
+--------------------------------------------------
+
+21. What is a Docker Volume?
+
+Volumes provide persistent storage for containers.
+
+--------------------------------------------------
+
+22. Why use Docker Volumes?
+
+- Data persistence
+- Backup capability
+- Data sharing between containers
+- Better performance
+
+--------------------------------------------------
+
+23. Create a volume?
+
+docker volume create myvol
+
+--------------------------------------------------
+
+24. What are Bind Mounts?
+
+Host system directories mounted directly into containers.
+
+Example:
+docker run -v /data:/app/data nginx
+
+--------------------------------------------------
+
+25. What is Docker Networking?
+
+Allows communication between containers, host systems, and external networks.
+
+--------------------------------------------------
+
+26. Types of Docker Networks?
+
+- Bridge
+- Host
+- None
+- Overlay
+- Macvlan
+
+--------------------------------------------------
+
+27. Default Docker Network?
+
+Bridge network.
+
+--------------------------------------------------
+
+28. What is Docker Compose?
+
+A tool to define and run multi-container applications using YAML files.
+
+--------------------------------------------------
+
+29. How do you start services using Docker Compose?
+
+docker-compose up -d
+
+or
+
+docker compose up -d
+
+--------------------------------------------------
+
+30. How do you stop Docker Compose services?
+
+docker compose down
+
+--------------------------------------------------
+
+31. What is the difference between Docker Compose and Docker Swarm?
+
+Compose:
+- Single host
+- Development environments
+
+Swarm:
+- Multi-host clustering
+- Production orchestration
+
+--------------------------------------------------
+
+32. What is Docker Swarm?
+
+Docker's native container orchestration platform.
+
+--------------------------------------------------
+
+33. How do you initialize Docker Swarm?
+
+docker swarm init
+
+--------------------------------------------------
+
+34. What is a Multi-Stage Build?
+
+Uses multiple FROM statements to reduce image size and improve security.
+
+--------------------------------------------------
+
+35. Why should images be small?
+
+- Faster deployments
+- Reduced attack surface
+- Faster downloads
+- Lower storage costs
+
+--------------------------------------------------
+
+36. What is .dockerignore?
+
+Used to exclude files from the build context.
+
+Examples:
+.git
+node_modules
+logs
+
+--------------------------------------------------
+
+37. How do you view container logs?
+
+docker logs <container_id>
+
+--------------------------------------------------
+
+38. How to access a running container?
+
+docker exec -it <container_id> bash
+
+--------------------------------------------------
+
+39. How do you inspect a container?
+
+docker inspect <container_id>
+
+--------------------------------------------------
+
+40. What is Docker Layer Caching?
+
+Docker reuses unchanged layers to speed up builds.
+
+--------------------------------------------------
+
+41. How do you check Docker resource usage?
+
+docker stats
+
+--------------------------------------------------
+
+42. What is the difference between EXPOSE and -p?
+
+EXPOSE:
+- Documentation only
+
+-p:
+- Publishes port externally
+
+--------------------------------------------------
+
+43. How do you push an image to Docker Hub?
+
+docker login
+docker tag image user/image:v1
+docker push user/image:v1
+
+--------------------------------------------------
+
+44. How do you pull an image?
+
+docker pull nginx
+
+--------------------------------------------------
+
+45. What security best practices do you follow in Docker?
+
+- Use official images
+- Run as non-root user
+- Scan images for vulnerabilities
+- Use minimal base images
+- Enable image signing
+- Keep images updated
+
+--------------------------------------------------
+
+46. What is the difference between Docker and Kubernetes?
+
+Docker:
+- Container runtime platform
+
+Kubernetes:
+- Container orchestration platform managing multiple containers and nodes.
+
+--------------------------------------------------
+
+47. What happens when a container crashes?
+
+Container stops. If restart policy is configured, Docker automatically restarts it.
+
+Example:
+--restart=always
+
+--------------------------------------------------
+
+48. How do you troubleshoot a failing Docker container?
+
+1. Check logs
+2. Verify image
+3. Inspect container
+4. Check mounted volumes
+5. Check network connectivity
+6. Review resource limits
+
+--------------------------------------------------
+
+49. What is the difference between Stateful and Stateless Containers?
+
+Stateless:
+- Data not stored inside container
+
+Stateful:
+- Data persists using volumes/storage
+
+--------------------------------------------------
+
+50. Explain your Docker usage in a real DevOps project.
+
+Answer:
+In my project, developers push code to GitHub. Jenkins pipeline builds the application, creates a Docker image, performs vulnerability scanning using Trivy, pushes the image to AWS ECR, and deploys it to Kubernetes. Docker ensures consistency across development, QA, staging, and production environments while simplifying deployments and rollback processes.
