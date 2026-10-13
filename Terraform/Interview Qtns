@@ -474,3 +474,13 @@ remote-exec → Runs command on the remote server (EC2, VM, etc.).
 
 42.what is the purpose of terraform.tfstate file?
 terraform.tfstate  stores the current state of the infa that manages terraform.it maps real resourse to ur configurations
+
+43.What is the difference between mutable and immutable infrastructure? 
+Answer: 
+Mutable Infrastructure 	                       Immutable Infrastructure 
+Existing resource is modified 	                New resource is created 
+In-place updates                              	Replace-and-recreate approach 
+Can cause configuration drift                  	Prevents configuration drift 
+Harder rollback                               	Easier rollback 
+Used by tools like Ansible                    	Commonly used by Terraform 
+
