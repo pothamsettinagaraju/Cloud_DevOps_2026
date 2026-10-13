@@ -103,3 +103,8 @@ terraform plan
 → terraform apply
 
 This prevents unintended infrastructure changes in production.
+
+11.Did you use Provisioners in your project?" 
+We rarely use provisioners in production because Terraform recommends using provider-native mechanisms such as EC2 user_data. Provisioners are considered a last resort. 
+However, I understand remote-exec can be used to run commands on an EC2 instance through SSH after creation, and local-exec can run commands on the machine where Terraform is executed. 
+
