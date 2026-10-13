@@ -56,6 +56,7 @@ Terraform Cloud
 
 Answer:
 State locking prevents multiple users from modifying the state file simultaneously, avoiding corruption and infrastructure conflicts.
+Both terraform plan and terraform apply acquire a state lock by default. The lock is held from the start of the command until it completes, whether that takes a few seconds or several minutes.
 
 Example:
 AWS DynamoDB lock table.
@@ -94,7 +95,7 @@ Answer:
 Variables are used to parameterize configurations and make code reusable.
 or
 Input variables are used to make Terraform configurations reusable and flexible by allowing values to be supplied dynamically instead of hardcoding them in configuration files. 
-
+write once runs multiple times with ur own variables.
 Example:
 variable "instance_type" {}
 
