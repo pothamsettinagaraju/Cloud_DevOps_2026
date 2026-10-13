@@ -1,1 +1,187 @@
+=========================================
+INSTALL NGINX - ALL COMMON ANSIBLE EXAMPLES
+=========================================
 
+1. RHEL/CentOS/Rocky Linux USING YUM
+------------------------------------
+
+---
+- name: Install Nginx using yum
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      yum:
+        name: nginx
+        state: present
+
+
+Explanation:
+- hosts: all        --> Run on all target servers
+- become: true      --> Run with sudo/root privileges
+- yum               --> Package manager for RHEL/CentOS
+- name: nginx       --> Package to install
+- state: present    --> Ensure package is installed
+
+
+=========================================
+
+2. RHEL 8+/Rocky 8+/AlmaLinux USING DNF
+----------------------------------------
+
+---
+- name: Install Nginx using dnf
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      dnf:
+        name: nginx
+        state: present
+
+
+Explanation:
+- dnf is the newer version of yum.
+- state: present installs nginx if not already installed.
+
+
+=========================================
+
+3. Ubuntu/Debian USING APT
+--------------------------
+
+---
+- name: Install Nginx using apt
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+
+Explanation:
+- apt is the package manager for Ubuntu/Debian.
+- update_cache: yes updates package metadata before installation.
+
+
+=========================================
+
+4. GENERIC METHOD (BEST PRACTICE)
+---------------------------------
+
+---
+- name: Install Nginx using package module
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      package:
+        name: nginx
+        state: present
+
+
+Explanation:
+- package module automatically uses yum, dnf, or apt.
+- Same playbook works on multiple Linux distributions.
+
+
+=========================================
+
+5. INSTALL AND START NGINX
+--------------------------
+
+---
+- name: Install and start nginx
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      package:
+        name: nginx
+        state: present
+
+    - name: Start nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+
+Explanation:
+- state: started --> Starts nginx immediately
+- enabled: true  --> Starts nginx automatically after reboot
+
+
+=========================================
+
+LINUX COMMANDS USED INTERNALLY
+=========================================
+
+RHEL/CentOS:
+yum install -y nginx
+
+RHEL 8+/Rocky:
+dnf install -y nginx
+
+Ubuntu/Debian:
+apt install -y nginx
+
+Start Service:
+systemctl start nginx
+
+Enable at Boot:
+systemctl enable nginx
+
+Check Status:
+systemctl status nginx
+
+
+=========================================
+INTERVIEW JUSTIFICATION
+=========================================
+
+Q: Why use package instead of yum/dnf/apt?
+A:
+- package is generic.
+- Works across different Linux distributions.
+- Automatically detects the correct package manager.
+- Makes playbooks portable and reusable.
+
+Q: Why use service module?
+A:
+- Used to start, stop, restart and enable services.
+- Works across distributions.
+- Follows Ansible best practices.
+
+Q: Which method do you prefer in real projects?
+A:
+"I prefer the package module because it is platform-independent and automatically selects the appropriate package manager such as yum, dnf, or apt. This makes the playbook reusable across multiple Linux distributions."
+
+
+=========================================
+RUN PLAYBOOK
+=========================================
+
+ansible-playbook -i inventory.ini nginx.yml
+
+
+=========================================
+EXPECTED OUTPUT
+=========================================
+
+TASK [Install nginx] *********************
+ok
+
+TASK [Start nginx service] ***************
+ok
+
+PLAY RECAP *******************************
+server1 : ok=2 changed=0 failed=0
