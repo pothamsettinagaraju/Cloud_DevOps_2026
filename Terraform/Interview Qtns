@@ -348,22 +348,23 @@ Using:
 - Separate modules
 
 ----------------------------------------------------------------
---need to check from here
 31. Explain Terraform Lifecycle Rules.
 
 Answer:
-Lifecycle rules customize resource behavior.
+Lifecycle rules are special settings defined inside a resource block that control how Terraform creates, updates, and destroys resources. 
+Common lifecycle arguments are: 
+create_before_destroy 
+prevent_destroy 
+ignore_changes 
 
-Options:
-create_before_destroy
-prevent_destroy
-ignore_changes
+They help avoid downtime, prevent accidental deletion, and ignore selected configuration dr 
 
 ----------------------------------------------------------------
 
 32. What does create_before_destroy do?
 
 Answer:
+By default terraform will destroy and create the resource .By using create_before_destroy we can
 Creates a new resource first and destroys the old one later, minimizing downtime.
 
 ----------------------------------------------------------------
@@ -372,14 +373,14 @@ Creates a new resource first and destroys the old one later, minimizing downtime
 
 Answer:
 Prevents accidental deletion of critical resources.
+extra point:When u ran terraform apply it will through an error like instance cant be destroyed .But when you apply terraform destroy the resource will destroy 
 
 ----------------------------------------------------------------
 
 34. What does ignore_changes do?
 
 Answer:
-Ignores selected attribute changes made outside Terraform.
-
+This rule tells Terraform to ignore modifications to specific attributes/All during terraform plan and apply
 ----------------------------------------------------------------
 
 35. What is Terraform Cloud?
@@ -406,7 +407,7 @@ Answer:
 ----------------------------------------------------------------
 
 37. How do you integrate Terraform with CI/CD?
-
+--by naga
 Answer:
 Typical pipeline:
 Git Push
@@ -422,12 +423,20 @@ Azure DevOps
 GitHub Actions
 GitLab CI
 
+--by divya
+
+you integrate terraform into ci/cd pipeline by automating its standard workflow across 2 main stages:
+c1(on pull request):the pipeline automatically runs terraform fmt, terraform validate and terraform plan to verify the code and preview infra changes
+cd(on merge with to main) : the pipeline runs terraform apply - auto-approve to deploy the arroved changes without hunmainterventions
 ----------------------------------------------------------------
 
 38. What is Terraform Registry?
 
 Answer:
 A repository of Terraform providers and reusable modules maintained by HashiCorp and the community.
+or 
+the terraform registry is a central,public repository and interactive hub where users can discover ,share, and manage integrations and reusable code packages for terraform
+key components:Providers and Modules
 
 ----------------------------------------------------------------
 
@@ -436,7 +445,7 @@ A repository of Terraform providers and reusable modules maintained by HashiCorp
 Answer:
 - Encryption at rest
 - Restricted access
-- Remote backend
+- Remote backend--recomended
 - IAM roles
 - Secret management tools
 
