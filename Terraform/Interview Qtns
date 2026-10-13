@@ -484,3 +484,10 @@ Can cause configuration drift                  	Prevents configuration drift
 Harder rollback                               	Easier rollback 
 Used by tools like Ansible                    	Commonly used by Terraform 
 
+44.what are Meta Arguments 
+Meta arguments are special , built-in arguemnts in the terraform configuration language arguments that can be used inside a resource block to change how Terraform creates, updates, or manages resources. 
+Terraform includes five primary resource meta-arguments 
+1.count  2.for_each  3.depends_on  4.provider  5.lifecycle 
+
+45.What is a Data Source in Terraform? 
+A Data Source in Terraform allows Terraform to read information from resources that already exist or are created outside Terraform's management. Data sources are declared using the data block and are used in a read-only manner. 
