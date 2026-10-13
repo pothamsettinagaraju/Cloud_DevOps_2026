@@ -1,0 +1,457 @@
+=========================================================
+ANSIBLE NGINX PLAYBOOK + systemctl COMPLETE NOTES
+=========================================================
+
+1. SIMPLE PLAYBOOK TO INSTALL AND START NGINX
+------------------------------------------------
+
+---
+- name: Install and start nginx
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install nginx
+      package:
+        name: nginx
+        state: present
+
+    - name: Start and enable nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
+
+
+=========================================================
+EXPLANATION
+=========================================================
+
+hosts: all
+-----------
+Run this playbook on all servers defined in inventory.
+
+
+become: true
+-------------
+Run tasks with sudo/root privileges.
+
+
+tasks:
+------
+List of actions to perform on the target server.
+
+
+package:
+----------
+Used to install software packages.
+
+name: nginx
+------------
+Package name to install.
+
+state: present
+---------------
+Ensure nginx is installed.
+If already installed, do nothing.
+
+
+service:
+----------
+Used to manage services.
+
+name: nginx
+------------
+Service name.
+
+state: started
+---------------
+Start nginx immediately.
+
+enabled: true
+--------------
+Start nginx automatically whenever the server reboots.
+
+
+=========================================================
+EQUIVALENT LINUX COMMANDS
+=========================================================
+
+Install Nginx:
+
+RHEL/CentOS:
+yum install -y nginx
+
+RHEL 8+/Rocky/Alma:
+dnf install -y nginx
+
+Ubuntu/Debian:
+apt install -y nginx
+
+
+Start Nginx:
+
+systemctl start nginx
+
+
+Enable Nginx at Boot:
+
+systemctl enable nginx
+
+
+Check Status:
+
+systemctl status nginx
+
+
+=========================================================
+WHAT DOES state: started MEAN?
+=========================================================
+
+service:
+  name: nginx
+  state: started
+
+Equivalent Command:
+
+systemctl start nginx
+
+Meaning:
+- Start nginx right now.
+- Service becomes active immediately.
+
+Example:
+
+Before:
+Nginx = Stopped
+
+After:
+Nginx = Running
+
+
+=========================================================
+WHAT DOES enabled: true MEAN?
+=========================================================
+
+service:
+  name: nginx
+  state: started
+  enabled: true
+
+Equivalent Command:
+
+systemctl enable nginx
+
+Meaning:
+- Configure nginx to start automatically after server reboot.
+
+Example:
+
+Without enabled: true
+
+service:
+  name: nginx
+  state: started
+
+Today:
+Nginx = Running
+
+After Reboot:
+Nginx = Stopped
+
+
+With enabled: true
+
+service:
+  name: nginx
+  state: started
+  enabled: true
+
+Today:
+Nginx = Running
+
+After Reboot:
+Nginx = Running
+
+
+Easy Remember:
+
+state: started = Start now
+
+enabled: true = Start on every reboot
+
+
+=========================================================
+WHAT HAPPENS IN BACKGROUND?
+=========================================================
+
+When you run:
+
+systemctl enable nginx
+
+Linux creates a symbolic link.
+
+Example:
+
+/etc/systemd/system/multi-user.target.wants/nginx.service
+
+points to
+
+/usr/lib/systemd/system/nginx.service
+
+During Boot:
+
+Server Starts
+     ↓
+systemd Starts
+     ↓
+systemd Reads Enabled Services
+     ↓
+Finds nginx.service
+     ↓
+Starts nginx automatically
+
+
+=========================================================
+WHAT IS systemctl?
+=========================================================
+
+systemctl is a Linux command used to manage services.
+
+Common Commands:
+
+Start Service:
+
+systemctl start nginx
+
+
+Stop Service:
+
+systemctl stop nginx
+
+
+Restart Service:
+
+systemctl restart nginx
+
+
+Check Status:
+
+systemctl status nginx
+
+
+Enable Service:
+
+systemctl enable nginx
+
+
+Disable Service:
+
+systemctl disable nginx
+
+
+Check Enabled Status:
+
+systemctl is-enabled nginx
+
+
+Possible Output:
+
+enabled
+
+or
+
+disabled
+
+
+=========================================================
+WHAT IS systemd?
+=========================================================
+
+systemd is the service manager running in background.
+
+Check:
+
+ps -p 1
+
+Example Output:
+
+PID TTY      TIME CMD
+1   ?        00:00:05 systemd
+
+Meaning:
+- systemd is PID 1.
+- First process started by Linux.
+- Manages all services.
+
+
+=========================================================
+systemd vs systemctl
+=========================================================
+
+systemd
+-------
+Actual service manager.
+
+systemctl
+---------
+Tool used to communicate with systemd.
+
+
+Easy Example:
+
+systemd   = Boss
+systemctl = Assistant talking to boss
+
+
+Flow:
+
+systemctl start nginx
+        ↓
+systemd receives request
+        ↓
+nginx starts
+
+
+=========================================================
+CAN WE USE systemd DIRECTLY?
+=========================================================
+
+Generally No.
+
+Wrong:
+
+systemd start nginx
+
+Correct:
+
+systemctl start nginx
+
+
+Reason:
+systemd is the background service manager.
+systemctl is the command-line utility that talks to systemd.
+
+
+=========================================================
+IS systemctl SAME IN ALL LINUX FLAVORS?
+=========================================================
+
+YES for modern distributions:
+
+- RHEL 7/8/9
+- CentOS 7+
+- Rocky Linux
+- AlmaLinux
+- Ubuntu 16.04+
+- Debian 8+
+- Amazon Linux 2
+- SUSE
+
+Commands:
+
+systemctl start nginx
+systemctl stop nginx
+systemctl restart nginx
+systemctl status nginx
+
+
+---------------------------------------------------------
+Older Linux Systems
+---------------------------------------------------------
+
+SysVinit:
+
+service nginx start
+service nginx stop
+chkconfig nginx on
+
+
+Upstart:
+
+service nginx start
+initctl status nginx
+
+
+Check Which Init System Is Running:
+
+ps -p 1
+
+If output shows:
+
+systemd
+
+Use:
+
+systemctl
+
+
+=========================================================
+INTERVIEW QUESTIONS & ANSWERS
+=========================================================
+
+Q. What does state: started do?
+
+A.
+It starts the nginx service immediately.
+Equivalent command:
+
+systemctl start nginx
+
+
+Q. What does enabled: true do?
+
+A.
+It ensures nginx starts automatically after every reboot.
+Equivalent command:
+
+systemctl enable nginx
+
+
+Q. What is systemctl?
+
+A.
+systemctl is a command-line utility used to start, stop, restart, enable, disable, and check the status of services managed by systemd.
+
+
+Q. What is systemd?
+
+A.
+systemd is the service manager running as PID 1 in most modern Linux distributions.
+
+
+Q. Why use systemctl instead of systemd directly?
+
+A.
+systemd is the background service manager.
+systemctl is the command-line tool used to communicate with and control systemd.
+
+
+Q. Is systemctl available on all Linux distributions?
+
+A.
+It is available on most modern Linux distributions that use systemd. Older systems may use service, chkconfig, or initctl.
+
+
+=========================================================
+MEMORY TRICK
+=========================================================
+
+Install Package:
+yum / dnf / apt
+
+Start Service:
+systemctl start nginx
+
+Enable At Boot:
+systemctl enable nginx
+
+Check Status:
+systemctl status nginx
+
+Ansible Equivalent:
+
+service:
+  name: nginx
+  state: started
+  enabled: true
