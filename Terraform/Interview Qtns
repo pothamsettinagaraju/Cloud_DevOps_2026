@@ -199,11 +199,11 @@ terraform import aws_instance.web i-123456
 Answer:
 
 count:
-- Uses numeric index.
+- Uses with listor numbers.
 - Best for identical resources.
 
 for_each:
-- Uses keys.
+- Uses with map or sets.
 - Better for unique resources.
 
 ----------------------------------------------------------------
@@ -471,3 +471,6 @@ Provisioners are used to execute scripts or commands after a resource is created
 Common provisioners: 
 local-exec → Runs command on the machine where Terraform is executed. 
 remote-exec → Runs command on the remote server (EC2, VM, etc.). 
+
+42.what is the purpose of terraform.tfstate file?
+terraform.tfstate  stores the current state of the infa that manages terraform.it maps real resourse to ur configurations
