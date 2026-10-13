@@ -1,0 +1,105 @@
+
+1. Scenario: Terraform Apply Failed Midway. What Would You Do?
+
+Answer:
+- Review error logs
+- Check state file
+- Run terraform refresh
+- Fix issue
+- Re-run terraform apply
+- Import resources if required
+
+--by divya
+ if terraform apply failes in midaway ,my immediate priority is reconciliation , because terraform doesnot perform automatic rollabacks .
+ i would handle it in 4 waya:
+ -freeeze the env :i will stop cicd pipeline
+ -check the logs
+ -i will check the state file
+ kindha paina steps a vunnai
+
+----------------------------------------------------------------
+
+2. Scenario: A Resource Was Deleted Manually From AWS.
+
+Answer:
+Terraform detects drift.
+Run:
+terraform plan
+
+Terraform proposes recreation.
+Apply changes to restore resource.
+--ikkada terraform apply chesthe vasthadhi ga 
+----------------------------------------------------------------
+
+3. Scenario: Team Members Overwrite Each Other's Changes.
+
+Answer:
+Use:
+- Remote state
+- State locking
+- Git branching strategy
+- Pull requests
+
+----------------------------------------------------------------
+
+4. Scenario: Need Same Infrastructure in Dev, QA, Prod.
+
+Answer:
+Create reusable modules and use workspaces or separate tfvars files for each environment.
+
+----------------------------------------------------------------
+
+5. Scenario: EC2 Creation Depends on Security Group.
+
+Answer:
+Terraform normally detects dependency automatically through references.
+If needed use:
+depends_on
+
+----------------------------------------------------------------
+
+6. Scenario: Secret Keys Found in Terraform Code.
+
+Answer:
+Immediately:
+- Rotate secrets
+- Remove from code
+- Store in Secrets Manager/Vault
+- Update Git history if needed
+
+----------------------------------------------------------------
+
+7. Scenario: Minimize Downtime During Resource Replacement.
+
+Answer:
+Use lifecycle block:
+create_before_destroy = true
+
+----------------------------------------------------------------
+
+8. Scenario: Terraform State File Gets Corrupted.
+
+Answer:
+- Restore from backend versioning
+- Recover backup state
+- Verify resources
+- Re-run plan
+
+----------------------------------------------------------------
+
+9. Scenario: Existing AWS Resources Need Terraform Management.
+
+Answer:
+Use terraform import to bring resources under Terraform control without recreating them.
+
+----------------------------------------------------------------
+
+10. Scenario: Production Apply Needs Approval Before Execution.
+
+Answer:
+Implement CI/CD workflow:
+terraform plan
+→ Manual Approval
+→ terraform apply
+
+This prevents unintended infrastructure changes in production.
