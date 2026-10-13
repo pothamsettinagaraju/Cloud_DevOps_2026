@@ -43,6 +43,14 @@ Use:
 - Git branching strategy
 - Pull requests
 
+or how do you handle state file management in terraform?
+-use remote backend
+-enable state locking
+-versioning and backups
+-access control
+-keep state small and clean
+
+
 ----------------------------------------------------------------
 
 4. Scenario: Need Same Infrastructure in Dev, QA, Prod.
@@ -130,3 +138,20 @@ update the code,create pr,review changes,run plan ,apply and verify resources
 17.how do you pass variables in terraform?
 We can pass variables using -var, -var-file or terraform.tfvars files
 
+18.How can you improve terraform performance?
+use modules ,state files,provider cache and smaller plans
+
+19.what are the common challenges faced while working with terraform?
+-state file management and locking
+-handling secrets securly
+-managing drift btn actual and desired state
+-collaborating in teams effectively
+
+20.How do you detect and resolve drift in terraform-managed infrastructue?
+i regularly run "terraform plan" to detect drift , analysis the changes and update code or apply to bring everything back to the desired state .Automation and access controls help prevent drift.
+
+21.How will you handle a situation whwre the state file get lost or corrupted?
+-check remote state
+-restore from backup
+-recrrate state (import/state push)
+-run plan & apply
