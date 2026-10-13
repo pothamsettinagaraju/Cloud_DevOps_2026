@@ -155,3 +155,11 @@ i regularly run "terraform plan" to detect drift , analysis the changes and upda
 -restore from backup
 -recrrate state (import/state push)
 -run plan & apply
+
+22.terraform state file accidently deleted?
+senior engineer:
+1.verify infa still exits
+2.check backend
+3.recover privious versions in s3
+4.import the resource
+5.validate state
