@@ -110,6 +110,7 @@ output "public_ip" {
 Answer:
 Modules are reusable Terraform components that help organize and standardize infrastructure code.
 or A Terraform module is a reusable collection of Terraform configuration files. It helps avoid code duplication and makes infrastructure management easier.
+or modules are reusable terraform code that helps reduce duplication and improve maintainance
 
 Benefits:
 - Reusability
