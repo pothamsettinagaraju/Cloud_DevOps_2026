@@ -26,6 +26,14 @@ Terraform State is the single source of truth that Terraform uses to know what i
 Default file:
 terraform.tfstate
 
+Terraform State is important because: 
+Tracks all created resources. 
+Maps configuration to real infrastructure. 
+Stores resource IDs and metadata. 
+Detects infrastructure changes. 
+Enables plan and apply operations. 
+Prevents duplicate resource creation.
+
 ----------------------------------------------------------------
 
 4. Why should Terraform state be stored remotely?
