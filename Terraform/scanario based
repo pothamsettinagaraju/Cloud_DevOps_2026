@@ -29,6 +29,9 @@ terraform plan
 Terraform proposes recreation.
 Apply changes to restore resource.
 --ikkada terraform apply chesthe vasthadhi ga 
+
+what happens if someone manually changes a resource in aws?
+terraform will detect the drift during terraform plan and will show the changes to bring the actual state to the desired state
 ----------------------------------------------------------------
 
 3. Scenario: Team Members Overwrite Each Other's Changes.
@@ -111,4 +114,19 @@ However, I understand remote-exec can be used to run commands on an EC2 instance
 12.what happens if 2 developers run the terraform apply together?
 the first user gets the lock to statefile
 the second user waits until the locks is released.
+
+13.How do you avoid drift ?
+make all infra chnages through terraform instead of using the aws console
+
+14.explain terraform architecture?
+Github stores the code ,s3 stores the statefile,dynamodb provides  locking,and cicd automates deployment
+
+14.terraform or ansible?
+terraform creates infa,ansible configure servers and install software
+
+16.what is ur daily terraform wor?
+update the code,create pr,review changes,run plan ,apply and verify resources
+
+17.how do you pass variables in terraform?
+We can pass variables using -var, -var-file or terraform.tfvars files
 
