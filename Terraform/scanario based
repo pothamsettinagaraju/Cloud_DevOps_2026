@@ -108,3 +108,7 @@ This prevents unintended infrastructure changes in production.
 We rarely use provisioners in production because Terraform recommends using provider-native mechanisms such as EC2 user_data. Provisioners are considered a last resort. 
 However, I understand remote-exec can be used to run commands on an EC2 instance through SSH after creation, and local-exec can run commands on the machine where Terraform is executed. 
 
+12.what happens if 2 developers run the terraform apply together?
+the first user gets the lock to statefile
+the second user waits until the locks is released.
+
