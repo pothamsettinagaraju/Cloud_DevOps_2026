@@ -149,6 +149,7 @@ Parent module calls a child module; child module is the reusable code being call
 
 Answer:
 terraform plan shows changes Terraform will make before applying them. It helps review infrastructure modifications safely.
+Yes, terraform plan checks the actual AWS resources against your Terraform configuration and identifies differences (drift), with a few important details.
 
 ----------------------------------------------------------------
 
