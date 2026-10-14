@@ -238,7 +238,7 @@ depends_on
 Answer:
 It explicitly defines resource dependencies when Terraform cannot determine them automatically.
 
-painadhi ok na lekapothe kindhadha,because kinhdadhi aithe rendu cover avuthai
+
 Difference between Implicit and Explicit Dependency? 
 Implicit Dependency :
 Terraform automatically detects it
@@ -249,7 +249,6 @@ Explicit Dependency
 User specifies it manually 
 Uses depends_on 
 Used only when necessary 
- 
 
 
 ----------------------------------------------------------------
@@ -263,6 +262,10 @@ A Data Source in Terraform allows Terraform to read information from resources t
 
 Example:
 data "aws_vpc" "default" {}
+
+what is dif between data source and import?
+Data Source = Read an existing resource.
+Import = Bring an existing resource into Terraform state so Terraform can manage it.
 
 ----------------------------------------------------------------
 
@@ -304,7 +307,8 @@ Subcommands:
 
 Answer:
 Backends determine where Terraform stores state.
-
+or 
+The location where Terraform stores and reads its state file (local disk, S3, Azure Storage, GCS, Terraform Cloud, etc.).
 Examples:
 - S3 Backend
 - AzureRM Backend
@@ -331,7 +335,9 @@ Remote state is preferred in production.
 
 Answer:
 Formats Terraform code according to standard style guidelines.
-
+example:
+a=b --looks not good 
+a = b - uservfrndly to read
 ----------------------------------------------------------------
 
 28. What is terraform validate?
@@ -364,8 +370,8 @@ Using:
 31. Explain Terraform Lifecycle Rules.
 
 Answer:
-Lifecycle rules are special settings defined inside a resource block that control how Terraform creates, updates, and destroys resources. 
-Common lifecycle arguments are: 
+Terraform Lifecycle Rules control resource behavior during create, update, and destroy operations,
+such as preventing deletion, ignoring changes, or creating resources before destroyingCommon lifecycle arguments are: 
 create_before_destroy 
 prevent_destroy 
 ignore_changes 
@@ -439,7 +445,7 @@ GitLab CI
 --by divya
 
 you integrate terraform into ci/cd pipeline by automating its standard workflow across 2 main stages:
-c1(on pull request):the pipeline automatically runs terraform fmt, terraform validate and terraform plan to verify the code and preview infra changes
+ci(on pull request):the pipeline automatically runs terraform fmt, terraform validate and terraform plan to verify the code and preview infra changes
 cd(on merge with to main) : the pipeline runs terraform apply - auto-approve to deploy the arroved changes without hunmainterventions
 ----------------------------------------------------------------
 
@@ -485,7 +491,7 @@ local-exec → Runs command on the machine where Terraform is executed.
 remote-exec → Runs command on the remote server (EC2, VM, etc.). 
 
 42.what is the purpose of terraform.tfstate file?
-terraform.tfstate  stores the current state of the infa that manages terraform.it maps real resourse to ur configurations
+terraform.tfstate  stores the current state of the infra that manages terraform.it maps real resourse to ur configurations
 
 43.What is the difference between mutable and immutable infrastructure? 
 Answer: 
@@ -501,5 +507,3 @@ Meta arguments are special , built-in arguemnts in the terraform configuration l
 Terraform includes five primary resource meta-arguments 
 1.count  2.for_each  3.depends_on  4.provider  5.lifecycle 
 
-45.What is a Data Source in Terraform? 
-A Data Source in Terraform allows Terraform to read information from resources that already exist or are created outside Terraform's management. Data sources are declared using the data block and are used in a read-only manner. 
