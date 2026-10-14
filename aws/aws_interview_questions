@@ -62,6 +62,8 @@ Answer: AMI (Amazon Machine Image) is a template containing OS, software, and co
 10. What is Auto Scaling?
 Answer: Auto Scaling automatically increases or decreases EC2 instances based on metrics such as CPU utilization, memory utilization (via CloudWatch), or 
 custom metrics.
+or 
+Aws auto scaling is a service that automatically adjusts your computing resources up or sown based on realtime traffic demand
 
 11. What is an Application Load Balancer (ALB)?
 Answer: ALB distributes HTTP/HTTPS traffic across multiple targets and supports:
