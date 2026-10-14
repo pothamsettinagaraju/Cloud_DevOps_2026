@@ -3,6 +3,10 @@
 Answer:
 Terraform is an Infrastructure as Code (IaC) tool developed by HashiCorp that allows you to provision and manage infrastructure using declarative configuration files. It supports multiple cloud providers like AWS, Azure, and GCP.
 
+why terraform not cloud formation because in ur project u have only aws not other clouds then y u used terraform instead of cloud formation? or why terraform?
+Even if I'm using only AWS, I would still choose Terraform over AWS CloudFormation because Terraform allows me to reuse the same modules across multiple AWS accounts(mda,mwis,dms,mastal tool) without rewriting code.
+It's a write once, use many times approach.
+
 ----------------------------------------------------------------
 
 2. What are the main Terraform workflow commands?
@@ -138,7 +142,7 @@ Child Module:
 Called from another module for reuse.
 or
 it only excutes when invoked by a parent module via a module block 
-
+Parent module calls a child module; child module is the reusable code being called
 ----------------------------------------------------------------
 
 12. What is terraform plan?
@@ -152,6 +156,8 @@ terraform plan shows changes Terraform will make before applying them. It helps 
 
 Answer:
 terraform apply executes the changes identified in the execution plan and creates/modifies resources.
+-first it creates the infra in aws based on execution plan 
+-then it will generate the state file based on infra creation
 
 ----------------------------------------------------------------
 
@@ -173,17 +179,14 @@ It updates Terraform state to match the actual infrastructure.
 
 Answer:
 Drift occurs when someone manually changes infrastructure outside Terraform. Terraform detects drift during plan or refresh.
-i didn't undertand this manam state file ni manual ga changes cheyatam uh dhini meaning
+or
+Finding changes made outside Terraform (manual AWS changes) that cause the real infrastructure to differ from the Terraform configuration.
 ----------------------------------------------------------------
 
 17. What is terraform taint?
 
 Answer:
-Marks a resource for recreation during the next apply.
-or
-Terraform taint is used when a resource is in an undesirable state and needs to be destroyed and recreated during the next terraform apply. 
-
-
+Terraform Taint marks a resource as damaged or needing recreation. Terraform will destroy it and create a new one during the next terraform apply.
 
 Example:
 terraform taint aws_instance.web
@@ -193,7 +196,7 @@ terraform taint aws_instance.web
 18. What is terraform import?
 
 Answer:
-Used to bring existing infrastructure under Terraform management without recreating it.
+Terraform Import is used to bring existing resources that were created outside Terraform under Terraform management.
 or 
 Terraform Import, which is used when a resource already exists in the cloud but is not managed by Terraform. 
 
