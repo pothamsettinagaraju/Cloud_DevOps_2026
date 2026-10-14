@@ -28,7 +28,6 @@ terraform plan
 
 Terraform proposes recreation.
 Apply changes to restore resource.
---ikkada terraform apply chesthe vasthadhi ga 
 
 what happens if someone manually changes a resource in aws?
 terraform will detect the drift during terraform plan and will show the changes to bring the actual state to the desired state
@@ -132,7 +131,7 @@ Github stores the code ,s3 stores the statefile,dynamodb provides  locking,and c
 14.terraform or ansible?
 terraform creates infa,ansible configure servers and install software
 
-16.what is ur daily terraform wor?
+16.what is ur daily terraform works?
 update the code,create pr,review changes,run plan ,apply and verify resources
 
 17.how do you pass variables in terraform?
@@ -156,10 +155,4 @@ i regularly run "terraform plan" to detect drift , analysis the changes and upda
 -recrrate state (import/state push)
 -run plan & apply
 
-22.terraform state file accidently deleted?
-senior engineer:
-1.verify infa still exits
-2.check backend
-3.recover privious versions in s3
-4.import the resource
-5.validate state
+
