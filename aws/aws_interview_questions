@@ -36,6 +36,11 @@ internet.
 6. What is NAT Gateway?
 Answer: NAT Gateway allows instances in private subnets to access the internet for updates and package downloads without exposing them to inbound internet 
 traffic.
+or
+mask the private ip address with the public ip address with the help of load balancer/router
+if it is doing with load balancer it is called snat
+if it is doing with router  it is called nat
+
 
 7. Explain S3 Storage Classes.
 Answer:
@@ -63,7 +68,7 @@ Answer: AMI (Amazon Machine Image) is a template containing OS, software, and co
 Answer: Auto Scaling automatically increases or decreases EC2 instances based on metrics such as CPU utilization, memory utilization (via CloudWatch), or 
 custom metrics.
 or 
-Aws auto scaling is a service that automatically adjusts your computing resources up or sown based on realtime traffic demand
+Aws auto scaling is a service that automatically adjusts your computing resources up or down based on realtime traffic demand
 
 11. What is an Application Load Balancer (ALB)?
 Answer: ALB distributes HTTP/HTTPS traffic across multiple targets and supports:
