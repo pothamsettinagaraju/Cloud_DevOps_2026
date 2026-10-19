@@ -28,6 +28,8 @@ Answer:
 top = Real-time monitoring
 htop = Interactive process viewer
 ps aux = Snapshot of running processes
+ps aux and ps -ef both list running processes. ps aux focuses on CPU and memory usage,while ps -ef focuses on process hierarchy by displaying the Parent Process ID (PPID). 
+Both are commonly used for process monitoring and troubleshooting.
 
 6. How do you find top CPU-consuming processes?
 Answer:
@@ -48,6 +50,10 @@ Answer:
 grep = Basic search
 egrep = Extended regex
 fgrep = Exact string matching
+ex:
+grep "error" app.log
+egrep "error|warning" app.log
+fgrep "a.b"
 
 10. How do you search text recursively?
 Answer:
@@ -62,6 +68,8 @@ locate file.txt
 Answer:
 find = Real-time search
 locate = Uses database, faster
+find scans the filesystem every time you run it. locate searches a prebuilt database of filenames created by updatedb, making it much faster but sometimes outdated until 
+the database is refreshed.
 
 13. What are Linux Run Levels / Targets?
 Answer:
