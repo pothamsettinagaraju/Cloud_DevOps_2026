@@ -5,8 +5,8 @@ Answer: Linux is a free and open-source operating system widely used for servers
 
 2. Difference between Hard Link and Soft Link?
 Answer:
-Hard Link: Points to inode, cannot cross filesystems.
-Soft Link: Points to file path, can cross filesystems.
+Hard Link: Points to inode, cannot cross filesystems. Another filename for the same file (same inode).
+Soft Link: Points to file path, can cross filesystems.A shortcut that points to the path of another file.
 
 Commands:
 ln file1 hardlink
@@ -15,16 +15,13 @@ ln -s file1 softlink
 3. How do you check memory utilization?
 Answer:
 free -h
-top
-htop
-vmstat
+du -h
+df -h
 
 4. How do you check CPU utilization?
 Answer:
 top
 htop
-mpstat
-sar -u
 
 5. Difference between top, htop, and ps aux?
 Answer:
