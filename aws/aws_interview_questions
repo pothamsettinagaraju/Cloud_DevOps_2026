@@ -146,6 +146,7 @@ Account hierarchy
 22. What are SCPs?
 Answer: Service Control Policies define the maximum permissions available for AWS accounts within an organization.
 
+
 23. What is Terraform Remote State in AWS?
 Answer: Terraform state is typically stored in:
 S3 Bucket (state file)
