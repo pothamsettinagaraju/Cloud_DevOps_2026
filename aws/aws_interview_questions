@@ -168,7 +168,7 @@ Build (CodeBuild)
 Deploy (CodeDeploy/EKS/Lambda)
 
 26. What is CodeBuild?
-Answer: CodeBuild is a managed build service that compiles code, runs tests, and creates deployment artifacts.
+Answer: CodeBuild is a fully managed CI service in cloud that compiles code, runs tests, and creates deployment artifacts.
 
 27. What is CodeDeploy?
 Answer: CodeDeploy automates deployments to:
@@ -187,8 +187,8 @@ Once validation succeeds, traffic is switched to Green with minimal downtime.
 Answer: Amazon ECS (Elastic Container Service) is AWS's container orchestration service for Docker containers.
 
 30. Difference between ECS and EKS?
-Answer:
-ECS	                      :          EKS
+Answer:Both are container orchestration service on aws but they differ sharply in architecture,complexity and open source compatability.
+ECS(elastic container service):      EKS(elastic kubernetes service)
 AWS Native	                         Kubernetes
 Simpler	                             More flexible
 Less operational overhead	           Standard K8s ecosystem
