@@ -14,9 +14,10 @@ ln -s file1 softlink
 
 3. How do you check memory utilization?
 Answer:
-free -h
-du -h
-df -h
+free -h .
+du -h .(disk usage)
+df -h .(disk free)
+note:. to show for currect directory 
 
 4. How do you check CPU utilization?
 Answer:
@@ -102,6 +103,7 @@ Answer:
 kill = PID
 pkill = Process name
 killall = Kill all matching processes
+killall kills processes by exact process name, while pkill kills processes based on a name pattern. pkill is more flexible, and killall is more strict.
 
 18. What is Load Average?
 Answer:
@@ -112,8 +114,8 @@ uptime
 
 19. How do you check disk usage?
 Answer:
-df -h
-du -sh *
+du -h . = Shows sizes of all files/directories in human-readable format.
+du -sh . = Shows only the total size (summary) of a directory in human-readable format.
 
 20. Difference between df and du?
 Answer:
@@ -124,7 +126,7 @@ du = File/directory usage
 Answer:
 find / -type f -size +500M
 
-22. What does Purge Old Data mean?
+22. What does Purge Old Data mean?/how do u clean up old data?
 Answer:
 Removing old logs, backups, temporary files, and unused data to free disk space.
 
@@ -151,10 +153,13 @@ Anacron = Runs missed jobs when system becomes available
 
 27. How do you schedule jobs?
 Answer:
-crontab -e
+crontab -e (edit the cron)
+crontab -l(list the cron)
 
 Example:
 0 2 * * * /backup.sh
+m h day-of-month month day-of-week(sunday=0)
+note:* represents all
 
 28. Explain Linux permissions.
 Answer:
@@ -164,17 +169,8 @@ x = Execute (1)
 
 Example:
 chmod 755 file.sh
+7 -owner 5-group 5-others
 
-29. What is SUID?
-Answer:
-Runs file with owner's permissions.
-
-Command:
-chmod u+s filename
-
-30. What is SGID?
-Answer:
-Runs file with group permissions and preserves group ownership.
 
 31. What is Sticky Bit?
 Answer:
@@ -185,11 +181,11 @@ chmod +t directory
 
 32. How do you check network connectivity?
 Answer:
-ping
-curl
-wget
-telnet
-nc
+ping google.com          # Network reachable?
+curl http://app:8080    # Application responding?
+wget URL                 # Download package/file
+telnet dbserver 3306     # MySQL port open?
+nc -zv dbserver 3306     # Better port connectivity test
 
 33. Difference between wget and curl?
 Answer:
@@ -205,8 +201,8 @@ Answer:
 5. Review logs
 
 Commands:
-systemctl status nginx
-ss -tulpn
+systemctl status nginx (to check status of nginx processor)
+ss -tulpn (display listening network ports and the processes using them)
 curl localhost
 
 35. What is SSH?
@@ -227,7 +223,7 @@ Linux service and system manager responsible for boot process and service manage
 
 38. Common systemctl commands?
 Answer:
-systemctl start nginx
+systemctl start nginx(systemctl connects to systemd and start nginx)
 systemctl stop nginx
 systemctl restart nginx
 systemctl status nginx
