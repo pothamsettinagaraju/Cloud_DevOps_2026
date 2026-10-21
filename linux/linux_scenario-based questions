@@ -285,9 +285,9 @@ Permissions
 =================================================
 
 Answer:
-
+basic level debug
 nslookup google.com
-
+advance level debug
 dig google.com
 
 Check:
@@ -358,12 +358,15 @@ ps aux --sort=-%mem
 Answer:
 
 Check:
-
+from persanl account:
 auditd logs
 
 ausearch -f filename
 
 Review shell history.
+
+from service account:
+will first check when file deleted using auditd logs, fetch time frame, find out who loged during that time, and narrow down those users. 
 
 =================================================
 19. Application Port Not Listening.
@@ -466,21 +469,6 @@ Check logs:
 
 grep CRON /var/log/cron
 
-=================================================
-25. Backup Job Failed.
-=================================================
-
-Answer:
-
-Verify:
-
-Disk space
-Network
-Permissions
-
-Check logs.
-
-Run backup manually.
 
 =================================================
 26. How Do You Troubleshoot NFS Mount Issues?
@@ -529,26 +517,6 @@ Restore permissions:
 chmod 644 file
 
 Verify ownership.
-
-=================================================
-29. How Do You Investigate a Security Incident?
-=================================================
-
-Answer:
-
-Check:
-
-last
-lastlog
-journalctl
-
-Review:
-
-SSH logs
-Sudo logs
-Audit logs
-
-Identify suspicious activity.
 
 =================================================
 30. Root Filesystem Is Full During Production Hours.
@@ -605,25 +573,6 @@ Network
 Applications
 Mount points
 
-=================================================
-33. SELinux Is Blocking Application Access.
-=================================================
-
-Answer:
-
-Check:
-
-getenforce
-
-Review logs:
-
-ausearch -m avc
-
-Temporarily test:
-
-setenforce 0
-
-Implement proper SELinux policy.
 
 =================================================
 34. Filesystem Mounted Read-Only.
@@ -684,25 +633,6 @@ Resource issues
 Code bugs
 Configuration problems
 
-=================================================
-37. Linux Server Is Receiving Too Many Connections.
-=================================================
-
-Answer:
-
-Check:
-
-ss -ant
-
-Count connections:
-
-netstat -an | wc -l
-
-Investigate:
-
-DDoS
-Traffic spikes
-Application bottlenecks
 
 =================================================
 38. Multiple Users Report Slowness on Shared Server.
@@ -717,24 +647,6 @@ htop
 vmstat
 
 Identify resource-intensive users or processes.
-
-=================================================
-39. How Do You Perform Storage Health Checks?
-=================================================
-
-Answer:
-
-lsblk
-
-df -h
-
-smartctl -a /dev/sda
-
-Check:
-
-Disk health
-Filesystem usage
-I/O performance
 
 =================================================
 40. How Do You Handle a Critical Linux Production Incident?
