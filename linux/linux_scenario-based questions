@@ -58,6 +58,10 @@ Compress backup files
 Clear temp data
 Extend filesystem
 
+Q: Delete files older than 30 days?
+find /data/logs -type f -mtime +30 -delete
+Q.If you want to delete only .log files older than 7 days:
+find /path/to/logs -type f -name "*.log" -mtime +7 -delete
 =================================================
 3. One Server is Not Reachable Through SSH.
 =================================================
@@ -81,7 +85,9 @@ firewall-cmd --list-all
 Check logs:
 
 journalctl -u sshd
-
+journalctl → Reads logs from the systemd journal.
+-u → Filters logs for a specific unit (service).
+sshd → The SSH daemon/service.
 =================================================
 4. High CPU Utilization on Linux Server.
 =================================================
