@@ -88,6 +88,7 @@ journalctl -u sshd
 journalctl → Reads logs from the systemd journal.
 -u → Filters logs for a specific unit (service).
 sshd → The SSH daemon/service.
+tail reads logs from a specific file, whereas journalctl reads logs from the systemd journal and can filter logs by service, time, severity, and boot session.
 =================================================
 4. High CPU Utilization on Linux Server.
 =================================================
