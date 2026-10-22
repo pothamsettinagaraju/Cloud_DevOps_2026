@@ -11,7 +11,7 @@ Acts as a virtual firewall at the instance level.
 Stateful.
 Supports allow rules only.
 
-NACL (Network ACL):
+NACL (Network Access Control List):
 Works at subnet level.
 Stateless.
 Supports both allow and deny rules.
