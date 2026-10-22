@@ -199,6 +199,8 @@ Answer: Fargate is a serverless compute engine for running containers without ma
 32. What is EKS?
 Answer: Amazon EKS is a managed Kubernetes service where AWS manages the control plane while users manage worker nodes or Fargate profiles.
 
+Used for Large scale applicatios. provide orchestrations like auto scalling and healing.
+
 33. How do you expose an application in EKS?
 Answer: Methods include:
 ClusterIP
@@ -210,60 +212,3 @@ Ingress Controller (ALB Ingress)
 Sample Answer:
 "I have worked extensively with VPC, EC2, IAM, ALB, Auto Scaling Groups, S3, Route53, CloudWatch, CloudTrail, Lambda, SNS, SQS, RDS, ECR, ECS, EKS, CodePipeline, 
 CodeBuild, Secrets Manager, Systems Manager, and Terraform for infrastructure automation."
-
-35. Explain Your End-to-End CI/CD Pipeline.
-Answer:
-  1. Developer pushes code to GitHub.
-  2. Jenkins/GitHub Actions triggers pipeline.
-  3. SonarQube performs code quality scan.
-  4. Docker image is built.
-  5. Image pushed to ECR.
-  6. Terraform provisions infrastructure.
-  7. Deployment happens to EKS.
-  8. Monitoring through CloudWatch and Prometheus.
-  9. Alerts sent through SNS/Slack.
-
-Real-Time Scenario Questions (Very Common)
-Q: An EC2 server is unreachable. How do you troubleshoot?
-Answer:
-Verify EC2 state.
-Check Security Group.
-Check NACL.
-Verify Route Tables.
-Review System Status Checks.
-Confirm SSH key.
-Review CloudWatch metrics.
-Check OS logs.
-
-Q: S3 bucket is accessible publicly. How do you secure it?
-Answer:
-Enable Block Public Access.
-Review Bucket Policy.
-Restrict IAM permissions.
-Enable encryption.
-Enable access logging.
-
-Q: Production EKS application is down. How do you troubleshoot?
-Answer:
-Shell:
-kubectl get pods -A
-kubectl describe pod <pod-name>
-kubectl logs <pod-name>
-kubectl get events
-kubectl get svc
-kubectl get ingress
-kubectl get nodes
-
-Check:
-Pod status
-Node health
-Service endpoints
-Ingress configuration
-Load Balancer connectivity
-
-HR + Manager Round Question
-Tell me about yourself.
-Answer (6 Years DevOps):
-"I have around 7 years of experience in DevOps and Cloud engineering. My expertise includes AWS, Kubernetes, Docker, Terraform, Ansible, Jenkins, GitHub Actions, Linux, and
-Monitoring tools. I have designed and managed CI/CD pipelines, automated infrastructure provisioning using Terraform, implemented containerized workloads on EKS, and handled
-production deployments with high availability and security. Currently, I am focused on Kubernetes administration, AWS cloud operations, and infrastructure automation."
