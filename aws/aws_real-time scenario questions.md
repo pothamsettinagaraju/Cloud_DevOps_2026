@@ -377,3 +377,49 @@ Answer:
 
 Manager Round Answer:
  My first priority is service restoration, not root cause analysis. Once the service is stable, I perform RCA, document findings, and implement preventive actions.
+
+ Real-Time Scenario Questions (Very Common)
+Q: An EC2 server is unreachable. How do you troubleshoot?
+Answer:
+Verify EC2 state.
+Check Security Group.
+Check NACL.
+Verify Route Tables.
+Review System Status Checks.
+Confirm SSH key.
+Review CloudWatch metrics.
+Check OS logs.
+
+Q: S3 bucket is accessible publicly. How do you secure it?
+Answer:
+Enable Block Public Access.
+Review Bucket Policy.
+Restrict IAM permissions.
+Enable encryption.
+Enable access logging.
+
+Q: Production EKS application is down. How do you troubleshoot?
+Answer:
+Shell:
+kubectl get pods -A
+kubectl describe pod <pod-name>
+kubectl logs <pod-name>
+kubectl get events
+kubectl get svc
+kubectl get ingress
+kubectl get nodes
+
+Check:
+Pod status
+Node health
+Service endpoints
+Ingress configuration
+Load Balancer connectivity
+
+HR + Manager Round Question
+Tell me about yourself.
+Answer (6 Years DevOps):
+"I have around 7 years of experience in DevOps and Cloud engineering. My expertise includes AWS, Kubernetes, Docker, Terraform, Ansible, Jenkins, GitHub Actions, Linux, and
+Monitoring tools. I have designed and managed CI/CD pipelines, automated infrastructure provisioning using Terraform, implemented containerized workloads on EKS, and handled
+production deployments with high availability and security. Currently, I am focused on Kubernetes administration, AWS cloud operations, and infrastructure automation."
+
