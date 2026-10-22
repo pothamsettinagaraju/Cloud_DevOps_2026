@@ -74,8 +74,7 @@ the database is refreshed.
 
 13. What are Linux Run Levels / Targets?
 Answer:
-Systemd targets control system state.
-
+linux runlevels are preset operating states that define which services ,processes and subsystems are active after a system reboot
 Command:
 systemctl get-default
 
@@ -119,8 +118,9 @@ du -sh . = Shows only the total size (summary) of a directory in human-readable 
 
 20. Difference between df and du?
 Answer:
-df = Filesystem usage
-du = File/directory usage
+df = Filesystem usage,Use it to see how much storage is used and how much is free on each filesystem.
+du = File/directory usage,Use it to find large files or directories that may be taking up space.
+
 
 21. How do you find large files?
 Answer:
@@ -172,14 +172,14 @@ chmod 755 file.sh
 7 -owner 5-group 5-others
 
 
-31. What is Sticky Bit?
+29. What is Sticky Bit?
 Answer:
 Only file owner can delete files in shared directories.
 
 Command:
 chmod +t directory
 
-32. How do you check network connectivity?
+30. How do you check network connectivity?
 Answer:
 ping google.com          # Network reachable?
 curl http://app:8080    # Application responding?
@@ -187,12 +187,12 @@ wget URL                 # Download package/file
 telnet dbserver 3306     # MySQL port open?
 nc -zv dbserver 3306     # Better port connectivity test
 
-33. Difference between wget and curl?
+31. Difference between wget and curl?
 Answer:
 wget = Download files
 curl = API testing and data transfer
 
-34. How do you troubleshoot a website not accessible?
+32. How do you troubleshoot a website not accessible?
 Answer:
 1. Check service status
 2. Check listening ports
@@ -205,23 +205,23 @@ systemctl status nginx (to check status of nginx processor)
 ss -tulpn (display listening network ports and the processes using them)
 curl localhost
 
-35. What is SSH?
+33. What is SSH?
 Answer:
 Secure protocol used for remote server access.
 
 Command:
 ssh user@server
 
-36. How do you enable passwordless SSH?
+34. How do you enable passwordless SSH?
 Answer:
 ssh-keygen
 ssh-copy-id user@server
 
-37. What is Systemd?
+35. What is Systemd?
 Answer:
 Linux service and system manager responsible for boot process and service management.
 
-38. Common systemctl commands?
+36. Common systemctl commands?
 Answer:
 systemctl start nginx(systemctl connects to systemd and start nginx)
 systemctl stop nginx
@@ -229,11 +229,11 @@ systemctl restart nginx
 systemctl status nginx
 systemctl enable nginx
 
-39. How do you monitor logs in real time?
+37. How do you monitor logs in real time?
 Answer:
 tail -f /var/log/messages
 
-40. What are Environment Variables?
+38. What are Environment Variables?
 Answer:
 Variables storing system or application configuration.
 
