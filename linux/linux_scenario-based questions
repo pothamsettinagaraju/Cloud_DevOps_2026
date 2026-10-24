@@ -187,6 +187,10 @@ Review logs:
 journalctl -xe
 
 Validate dependencies.
+If an application service is down, I first check the service status using systemctl status <service-name>. Then I review the service logs using journalctl -u <service-name>
+to identify errors. I verify whether the application process is running and listening on the required port using ps and ss -tulpn. Next, I check system resources such as
+CPU, memory, and disk usage. If necessary, I validate the application configuration and restart the service. Based on the logs and findings, I identify the root cause and 
+implement the appropriate fix.
 
 =================================================
 9. A Process is Consuming 99% CPU.
@@ -272,8 +276,8 @@ systemctl status service-name
 
 Review logs:
 
-journalctl -xe
-
+journalctl -xe or 
+journalctl -u service-name
 Validate:
 
 Port availability
@@ -291,11 +295,11 @@ advance level debug
 dig google.com
 
 Check:
-
 /etc/resolv.conf
-
-Verify DNS server reachability.
-
+If DNS resolution fails, I first verify network connectivity using ping 8.8.8.8. Then I test name resolution with nslookup or dig. I check the configured DNS servers 
+in /etc/resolv.conf and query the DNS server directly to isolate the issue. If the server is hosting DNS, I verify the DNS service status, ensure port 53 is accessible, 
+review firewall rules, and check logs for errors. Based on the findings, I identify whether the problem is with connectivity, DNS configuration, the DNS service, or
+firewall settings and take corrective action.
 =================================================
 15. Application Cannot Connect to Database.
 =================================================
