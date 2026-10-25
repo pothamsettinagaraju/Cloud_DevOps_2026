@@ -32,11 +32,12 @@ Jenkins is open-source, highly extensible, supports distributed builds, has thou
 
 6. What is a Jenkins Pipeline?
 Answer:
-A Jenkins Pipeline is a suite of plugins that allows defining CI/CD workflows as code using a Jenkinsfile.
+A Jenkins Pipeline is a way to define and automate the entire CI/CD (Continuous Integration and Continuous Deployment) process as code.
+Instead of manually building, testing, and deploying an application, you write the workflow in a file called Jenkinsfile, and Jenkins executes it automatically.
 
 7. Difference between Declarative and Scripted Pipeline?
 Answer:
-Declarative:
+Declarative(most common and recommended by jenkins):
 - Easier syntax
 - Structured format
 - Better readability
