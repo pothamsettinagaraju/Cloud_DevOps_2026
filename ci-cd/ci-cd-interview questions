@@ -266,6 +266,12 @@ Using migration tools:
 - Liquibase
 - Versioned SQL scripts
 
+or
+
+I handle database changes using version-controlled migration scripts (Flyway/Liquibase) stored in Git.The migration scripts are stored in Git and executed automatically 
+through the CI/CD pipeline. Changes are first validated in lower environments, backups are taken before production deployment, and backward-compatible schema updates are 
+preferred to avoid downtime. This ensures database changes are repeatable, auditable, and consistent across all environments.
+
 46. What is Feature Toggle?
 Answer:
 Feature Toggle is also know as Feature Flag.A technique to enable or disable features at runtime  without deploying a new code.
