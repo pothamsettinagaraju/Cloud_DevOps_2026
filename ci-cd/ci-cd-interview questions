@@ -257,7 +257,12 @@ Using manual approval gates in Jenkins, GitLab, Azure DevOps, or ServiceNow inte
 
 44. What is a Multi-Branch Pipeline?
 Answer:
-A Jenkins pipeline automatically created for different Git branches.
+A Multi-Branch Pipeline is a Jenkins feature that automatically discovers branches in a source code repository and creates separate pipelines for each branch using the 
+Jenkinsfile present in that branch. It helps automate CI/CD for feature, release, and pull-request branches without creating individual Jenkins jobs manually.
+or
+A Multi-Branch Pipeline is a Jenkins pipeline that automatically discovers, builds, and manages all branches in a Git repository.
+Instead of creating separate Jenkins jobs for each branch (main, develop, feature/login, feature/payment, etc.), Jenkins automatically creates and manages pipelines for 
+every branch that contains a Jenkinsfile.
 
 45. How do you handle database changes in CI/CD?
 Answer:
