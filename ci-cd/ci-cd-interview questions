@@ -268,7 +268,8 @@ Using migration tools:
 
 46. What is Feature Toggle?
 Answer:
-A technique to enable or disable features without deployment.
+Feature Toggle is also know as Feature Flag.A technique to enable or disable features at runtime  without deploying a new code.
+It is commonly used for safe releases, canary deployments, A/B testing, and quick rollbacks when issues occur in production.
 
 47. What security checks do you include in CI/CD?
 Answer:
@@ -279,12 +280,13 @@ Answer:
 - Secrets Scanning
 
 48. What is SAST and DAST?
-Answer:
+Answer:SAST AND DAST are automated security testing methods integrated into ci/cd pipelines to find vulnerabilities before software reaches to production
 SAST:
 Static Application Security Testing examines source code.
-
+white box testing approach(it evalutes software behavior from the outside without lokking at the internal code)
 DAST:
 Dynamic Application Security Testing examines a running application.
+black box testing approach(it examines the internal source code ,logic,and structure)
 
 49. Explain an enterprise CI/CD workflow.
 Answer:
