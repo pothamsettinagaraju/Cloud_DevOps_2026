@@ -203,7 +203,8 @@ The output generated after compilation such as JAR, WAR, ZIP, Docker image.
 
 35. What is the purpose of Build Promotion?
 Answer:
-Moving tested artifacts through Dev → QA → UAT → Production.
+Build Promotion is the process of moving a tested and approved build artifact from one environment to another (Dev → QA → Staging → Production) without rebuilding it. 
+This ensures consistency, traceability, and reduces deployment risk by using the same validated artifact throughout the release pipeline.
 
 36. How do you improve CI/CD pipeline performance?
 Answer:
