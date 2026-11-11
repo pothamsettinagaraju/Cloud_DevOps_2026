@@ -1,0 +1,57 @@
+1. First VPC create chestha.
+
+2. internet gategay  and nat gateway create chestha tarvatha vpc  ni attach chestha
+   (Internet access kosam)
+
+
+3. subnet create chestha and vpc attach chestha
+Ikkada 3 subnets create chesa and vpc ki ichina ip address ni 3 subnets ki divide chesa
+1st subnet :10.0.1.0/24
+2nd subnet :10.0.2.0/24
+3rd subnet :10.0.3.0/24
+
+
+4.2 route table create chestha and vpc ki attach chestha tarvatha 1 route table emo igw ki route chestha 2nd route table ni nat gateway ki add chestha
+Tarvatha 1st route table ni 1 and 2 subnets ki associate chestha 
+Tarvatha 2nd route table ni 3rd subnet ki associate chestha
+
+By default 
+10.0.0.0/16 → local allows communication inside the VPC.
+We need to add 
+Destination	Target
+0.0.0.0/0	Your Internet Gateway (igw-xxxxx)
+0.0.0.0/0 → IGW sends internet traffic to the Internet Gateway.
+ 
+Note:route table subnet ki associate avuthundhi and igw ki kuda associate avuthundhi
+
+5. Security Group create chestha and VPC ni add chestha.
+   Inbound rules:
+   - SSH 22
+   - HTTP 80
+   - HTTPS 443
+    custom rule enable chestham 5000 port istam
+
+6. EC2 Instances create chestha.
+3 ec2 instances ni create chestha 
+   Create chese appudu:
+   - VPC select chestha
+   - Subnet select chestha(3rd subnet for private)
+   - Security Group attach chestha
+   - Key Pair attach chestha
+   - Auto Assign Public IPv4 -(private subnet ki idhi disable chestha)
+
+(To enable internet access to my ec2 instance or accessing my application via internet)
+Note:mask the private ip address with the public ip address with the help of load balancer/router
+if it is doing with load balancer it is called snat
+if it is doing with router  it is called nat
+
+7. Target Group create chestha and vpc attach chestha and port 5000 kuda istha.
+   - EC2-3 register chestha
+
+8. Application Load Balancer create chestha.
+   - VPC select chestha
+   - 2 Subnets select chestha(public subnets)
+   Load Balancer Listener add chestha (HTTP:80) and Target Group kuda map chestha.
+
+9. ALB DNS open chesthe(here you will get dns name we are using A tpye record)
+Now the whole world can access your app even though the EC2 remains private.
