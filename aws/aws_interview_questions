@@ -119,20 +119,22 @@ Metrics & Logs	             API Calls
 Real-time alerts	           Historical tracking
 
 18. What is IAM?
-Answer: IAM (Identity and Access Management) controls authentication and authorization of AWS resources using:
-Users
+Answer: IAM (Identity and Access Management) controls authentication and authorization of AWS resources .we have 4 components:
+Users:creating a user for authentication
 Groups
 Roles
-Policies
+Policies:granting some permissions to user for authorization
 
 19. Difference between IAM User and IAM Role?
 Answer:
-IAM User:
+IAM User:An iam user is a permanent identity tied to a specific person or application with longterm credentials(pwd and static access key)
 Permanent credentials.
 Used by individuals.
-IAM Role:
+IAM Role:An iam role is a temporary identity(temp security tokens with session exp) without permanent credentisla that is assumed on-demand by users ,application or aws services.
 Temporary credentials.
 Assumed by services, applications, or users.
+ex:u need to grant temparory permissions -such as letting an ec2 instance read from s3 bucket or allowing a user to temporarily seitch into an admin role dor a speicfic task without
+hardcoding keys
 
 20. What is an Assume Role?
 Answer: Assume Role allows one AWS service, user, or account to temporarily obtain permissions defined in another role.
