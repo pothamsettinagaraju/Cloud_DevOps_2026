@@ -1,1 +1,27 @@
+networking commands:
+ipconfig :show network configuration
+ping <host>: check network connectivity to a server
+ss -tulpn : inspects active TCP/UDP sockets ,listening ports or check open ports
+netstat:it is depricated we are using tulpn
+nslookup <domain>: to find IP adress using hostname or domain name
+dig <domain>: Used for detailed DNS troubleshooting. It provides information such as DNS response status, IP address, TTL, query time and DNS server details.
+nslookup and dig: same pupose to find IP address but dig gives more information.
+ssh : connects securely to remote linux machines over an encrypted shell session
+curl <url> :curl commands for troubleshooting APIs, services, and connectivity.
+ps -ef and ps aux: both check the cpu and memory but ps aux gives detailed info when compared to ps -ef /ps-ef is used to get parent pid also
+
+
+Directory	Why Important
+/etc	Stores system configuration files.
+/var/log	Stores logs, caches, and temporary files that change frequently.
+/home	Here we can store the personal files/doc.individuals have subfolders like home/divya ,home/kavya etc
+/tmp	Temporary files (cleared on reboot).
+/opt	Used for installing optional third-party software.
+/usr	Contains most user-installed applications and libraries.
+/proc	Virtual filesystem for process and system information.
+/dev	Contains device files (e.g., /dev/null, /dev/sda).
+/root	Home directory for the root user.admin have the access to read
+/bin	We can have system commands(ps,ll etc) to excute in linux by user
+/boot	Contains the files needed to start the os
+/lib	Shared libraries
 
