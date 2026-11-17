@@ -115,6 +115,7 @@ Provides SSL termination, caching	Provides traffic distribution
 Example: Nginx	ALB, NLB, HAProxy, Nginx
 Note: Nginx can act as both a reverse proxy and a load balancer.
 
+
 Difference between ALB and NLB?
 ALB  is for websites and apps (HTTP/HTTPS)
 Oparats at layer 7 
