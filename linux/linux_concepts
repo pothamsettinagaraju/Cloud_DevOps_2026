@@ -8,7 +8,21 @@ dig <domain>: Used for detailed DNS troubleshooting. It provides information suc
 nslookup and dig: same pupose to find IP address but dig gives more information.
 ssh : connects securely to remote linux machines over an encrypted shell session
 curl <url> :curl commands for troubleshooting APIs, services, and connectivity.
-ps -ef and ps aux: both check the cpu and memory but ps aux gives detailed info when compared to ps -ef /ps-ef is used to get parent pid also
+ps -ef and ps aux: both check the process details 
+ps aux :checks cpu and memory but ps aux gives detailed like provides cpu and memory of each process.
+ps -ef:is used to get parent pid a
+telnet Ipadress port → Tests connectivity to the remote SFTP server.
+netstat -ant → Shows active TCP connections.
+netstat -tulnp → Checks whether your local server has listening ports.
+ls -lh - File sizes in KB, MB, GB
+
+find count of files in a folder
+ls -1 /folder | wc -l
+go to folder path: run below cmd:
+ls | wc -l
+-------------
+find line counts in a file
+wc -l /path/filename
 
 
 Directory	Why Important
