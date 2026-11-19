@@ -27,6 +27,7 @@ Ranges:
 192.168.0.0 – 192.168.255.255
 Example:
 192.168.1.20
+
 **3. What is Subnet?**
 Large networks are divided into smaller networks.
 Example:
@@ -44,6 +45,7 @@ Subnetting helps:
 Here we have 2 types of subnet 
 1.public subnet:access to internet
 2.private subnet:no access to internet
+
 **4. CIDR Notation**
 Cidr(classless inter-domain routing) is a method to divide IP networks without using class A,B,C.It uses prefix length like /8 ,/24 etc
 Example:
@@ -70,6 +72,7 @@ Ports differentiate them.
 Example:
 http://10.0.1.10:8080
 Connects to Jenkins running on port 8080.
+
 **6. What is DNS?**
 Dns stands for Domain Name System.It converts domain names to ip address.without dns we need to remember ip address instead of names.
 In AWS, Route 53 is commonly used to manage DNS records.It works over UDP port 53
@@ -79,7 +82,6 @@ Common dns records
 HTTP vs HTTPS
 HTTP is a protocol used to transfer data between a client and a server, while HTTPS is the secure version of HTTP that uses SSL/TLS encryption. HTTP uses port 80, whereas HTTPS uses port 443. HTTPS protects sensitive information such as passwords, credit card details, and API data from interception and is the standard for production applications.
 <img width="795" height="272" alt="image" src="https://github.com/user-attachments/assets/445cd48c-dbd6-4c97-9479-dfd33d776470" />
-
 
 • HTTP = Open Letter ✉️ (anyone can read).User ----> Website
 • HTTPS = Sealed Envelope 🔒 (only sender and receiver can read).User ---- SSL/TLS Encryption ----> Website
