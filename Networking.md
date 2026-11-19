@@ -1,9 +1,10 @@
-1. What is Networking?
+**1. What is Networking?**
 Networking is the communication between two or more devices.
 Example:
 	• Your laptop accesses Google
 	• Your application connects to a database
-2. What is an IP Address?
+**2. What is an IP Address? (Internet Protocol Address)**
+is a unique numerical label assigned to a device connected to a network, such as the Internet. It allows devices to identify and communicate with each other.
 Provides a unique ip address for ur device which is connected to network
 Example:
 192.168.1.10
@@ -25,7 +26,7 @@ Ranges:
 192.168.0.0 – 192.168.255.255
 Example:
 192.168.1.20
-6. What is Subnet?
+**3. What is Subnet?**
 Large networks are divided into smaller networks.
 Example:
 Network:
@@ -42,7 +43,7 @@ Subnetting helps:
 Here we have 2 types of subnet 
 1.public subnet:access to internet
 2.private subnet:no access to internet
-7. CIDR Notation
+**4. CIDR Notation**
 Cidr(classless inter-domain routing) is a method to divide IP networks without using class A,B,C.It uses prefix length like /8 ,/24 etc
 Example:
 10.0.0.0/24
@@ -56,7 +57,7 @@ Convert:255.255.255.0
 Common CIDRs:
 <img width="300" height="203" alt="image" src="https://github.com/user-attachments/assets/66a747c7-0b28-411b-8aed-89f37ffdfb01" />
 
-3. What is a Port?
+**5. What is a Port?**
 A port identifies a service running on a server.
 Example:
 Your EC2 server has IP:
@@ -68,7 +69,7 @@ Ports differentiate them.
 Example:
 http://10.0.1.10:8080
 Connects to Jenkins running on port 8080.
-4. What is DNS?
+**6. What is DNS?**
 Dns stands for Domain Name System.It converts domain names to ip address.without dns we need to remember ip address instead of names.
 In AWS, Route 53 is commonly used to manage DNS records.It works over UDP port 53
 Common dns records
@@ -93,7 +94,7 @@ A Load Balancer distributes incoming user requests across multiple backend serve
 Note: Nginx can act as both a reverse proxy and a load balancer.
 
 
-Difference between ALB and NLB?
+**7. Difference between ALB and NLB?**
 ALB  is for websites and apps (HTTP/HTTPS)
 Oparats at layer 7 
 Dynamic ip address(change via DNS)
