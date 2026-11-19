@@ -3,6 +3,7 @@ Networking is the communication between two or more devices.
 Example:
 	• Your laptop accesses Google
 	• Your application connects to a database
+	
 **2. What is an IP Address? (Internet Protocol Address)**
 is a unique numerical label assigned to a device connected to a network, such as the Internet. It allows devices to identify and communicate with each other.
 Provides a unique ip address for ur device which is connected to network
