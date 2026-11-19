@@ -10,7 +10,7 @@ Example:
 Think of it as a house address.
 Just like a courier needs your home address, data packets need an IP address.
 To generate unique ip for each device we follow ipv4 standards
-Commands to check ip address of laptop:ifconfig
+Commands to check ip address of laptop:ipconfig
 Types of ip address
 Public IP
 Accessible from internet.
