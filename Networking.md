@@ -95,7 +95,7 @@ A Load Balancer distributes incoming user requests across multiple backend serve
 <img width="669" height="198" alt="image" src="https://github.com/user-attachments/assets/97f61ff4-7e06-4b18-86b2-89b97cb4e398" />
 
 Note: Nginx can act as both a reverse proxy and a load balancer.
-
+Every load balancer is typically implemented as a reverse proxy, but not every reverse proxy is used primarily as a load balancer.
 
 **7. Difference between ALB and NLB?**
 ALB  is for websites and apps (HTTP/HTTPS)
