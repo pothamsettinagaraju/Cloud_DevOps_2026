@@ -148,8 +148,10 @@ This branch is used for:
 * Performance testing.
 * End-to-end validation and other testing activities.
  
-Once all tests pass successfully, the release is deployed to production. The release then goes through a validation period (typically around 3 days). If no issues are identified during this period, the changes are merged into the **Main Branch**.
-### 5. Hotfix Branch
+Once all tests pass successfully, the release is deployed to production and the code will merge to main as well.After deploying to production,
+we keep the release under a validation period(around 1 -5 days). During this period, we monitor logs, application health, infrastructure metrics, and user feedback. If minor issues are 
+found, we deploy a hotfix. If major issues are found, we roll back to the previous stable version and restart the release process. Once the validation period completes 
+without issues, the release is considered successful and closed.
 If any issues are discovered during the validation period and can be resolved quickly, a **Hotfix Branch** is created to implement and deploy the fix.
 If the issue cannot be resolved within the validation period:
  
