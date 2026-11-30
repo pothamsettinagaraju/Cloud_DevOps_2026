@@ -1,1 +1,167 @@
+1.what is git Git is distributed version control system (DVCS) that helps to track code changes ,collaborate with teams,roll back to older versions and manage branching/merging
+Here we can Track Local changes
 
+2.What is github?
+Github is a cloud platform to host git repositories and collaborate using pull request,issues,actions and project boards
+-Git --->tool ,Github--->platform
+Here we can Track Cloud changes
+Ex:Gitlab,bitbucket
+
+3.what is repository
+A repository is a project directory managed by git,containing code,commit history and branches
+#local repository ->exists on ur machine(git init)
+#Remote repository ->Hosted on github for team collaboration
+
+4.what is commit in git?
+A commit is a snapshot of a code at a point in time ,identified by a unique SHA hash,author,timestamp ,and commit messages.
+
+5.what is branch?
+Brach helps to work on new feature,bug,experiment without affecting the main branch
+
+6.what is a merge conflict?how do you solve it?
+A merge conflict happens when 2 branches modify the same code section.git cannot decide  which changes to keep
+Steps:
+ 1.open the file and check conflict markers
+ 2.decide correct changes (or combile)
+ 3.save it-->git add-->git commit
+
+7.Do we always need git add . Before commit?
+No, for tracked files files you can commit directly with git commit -am "msg".but for new/untracked files git add is mandatory.
+
+8.Diff btn git fetch and git pull**
+git fetches only downloads remote changes without modifying your local working files,
+git pull downloads those changes and immediately merges them into ur active local branch->fetch+merge into local
+
+9.what is difference btw fork and clone?**
+Git Clone creates a local copy of a remote repository on my machine for development purposes.
+Git Fork creates a personal copy of someone else's repository in my GitHub account, allowing me to make changes without affecting the original repository. Forking is commonly used in open-source contribution workflows, while cloning is used to download a repository locally.
+
+10.What is pr(pull request)?**
+a pr is a request to merge code into another branch on github.it allows code review,discussion and approval before merging.
+
+11.What is difference between git reset,git revert and git checkout?
+Both are used to undo changes, but they work on different things.
+git restore is used to discard changes in files and restore them to a previous state, typically the last committed version.
+In files we added new code but I want previous code so I will use restore to get previous code
+git reset is used to unstage files or move the branch pointer (HEAD) to a previous commit. Depending on the reset mode (--soft, --mixed, or --hard), it can keep or remove staged and working-directory changes.
+To remove files we use git reset
+Git reset-->moves head pointer back,possibly deleting commits(history can be lost):a-b-c-d--->a-b-c(personal branches is recommanded)
+Git reset --soft = it will undo changes and keep those changes on staging area(tracked changes)
+Git reset --mixed= it will undo changes and keep those changes on working directory(untracked changes)
+Git reset --hard= It will undo changes and changes also will gone
+Git push --force = after removing commit history(using: git reset all scanarios) we should use this command
+Git revert -->safely creates a new commit that undoes changes(history is preservedtu:a-b-c-d--->a-b-c-d-e (shared branch is recommanded)
+Git checkout-->switches branches or restore files
+
+12.what is the purpose of .gitignore file?
+.gitignore file specifies intentionally untracked files that git should ignore
+
+13.what is difference between git pull and git fetch?
+Git fetch--->Download only remote changes without modifying ur local working files
+Git pull --->Downloads remote changes and immediately merges them into ur active local branch(fetch+merge into ur local)
+Tip:use fetch to review changes before merging
+
+14.what is git stash?
+Temporarily save your changes without committing them
+Ex:you r working on one branch want to check another branch and you don't want to commit and add changes because u still working
+And still pending so use git stash and switch to another branch
+
+Ex:git stash push -m "excel changes"  
+
+
+15.what is git cherry pick?
+Cherry pick copies a specific commit from one branch and applies it as a new commit onto ur current branch
+
+16.what is difference between merge and rebase?
+Both are used to bring changes from one branch into another, but they handle commit history differently.
+Merge combines the histories of two branches and creates a new merge commit.
+Git merge: 1.2.3.4.a-b-c-d(your commit), merging branch -> commit history look like: 1.2.3.4.a-b-c-d -m(new commit)
+Rebase moves your branch commits and places them on top of another branch.
+Git rebase: 1.2.3.4.a-b-c-d(your commit), rebasing branch -> commit history look like: 1.2.3.4.5(5=a-b-c-d)
+Note:always pull the latest changes before merging to avoid conflicts
+Note2:first move to main branch then perform merge
+Git checkout main
+Git merge <feature-branch>
+
+17.How do you create and switch to a new branch?
+ git branch <branch-name>   ->create a new branch
+ git checkout <branch-name> ->switch to branch
+ or git checkout -b  <branch-name> ->create and switch
+
+Scanario based 
+
+1.You commited to wrong branch .how to move it to correct branch?
+Ex:I want to commit it in feature branch but mistakenly commited in main branch so I want to move it to feature brach
+Solution:
+# Go to feature branch--->git checkout feature
+# Copy the commit from main--->git cherry-pick <commit-hash>
+# Go back to main--->git checkout main
+# Remove the wrong commit from main--->git reset --hard HEAD~1
+
+2.You made the last commit but want to remove it and discard changes?
+Solution:
+Get reset --hard HEAD~1
+--moves head back by one commit
+--discard all changes in working directory and staging area
+
+
+
+
+3.Common git commands?
+   Git init   -->initialize a new git repository
+   git clone <url>  ---> Copy a repository from remote to local
+   git status ---->Show the current status of your working directory and staging area or shows modified or untracked files
+   git add ---> add changes from working directory  to staging area
+   git commit -m "msg"--->save locally or commits the staged changes to local repository
+   git log --oneline --->show commit history in short form
+   git branch --->list local branches
+   git branch -r --->list remote branches
+   git checkout -b <branch>  --->create and switch to new branch
+   git push origin main --->push local commits to github
+   git pull -->fetch + merge changes from remote
+   git  fetch--->only download changes from remote repository(no merge)
+   git merge --> combine changes from one branch into another another branch.
+   git diff -> used to find difference between two branches
+
+**10.what is git branching strategy used in ur current project**
+ans:in our current project we have multiple different branches among this branches we have dev branch which containes the deveopment code which deployed to th deveopment
+env generally for testing perpose apart from that we have feature branch whenever the development team wwants to deveop a new fetaure they will create a
+feature branch from dev branch and whatever changes are made at feature branch will be merged to dev branch with the help of pull request .
+we have a stage branch that is used before the production deployment which containes the pre-production code here final testing and prevalidations will be done
+these stage branch code will branch to main branch code.what ever will have code in main branch will be deployed to clusters or servers
+apart from thses we have one hotfix branch after release in prod/servers if users face any bug them we can create one hotfix branch and work on it anfrt fixing
+push the code in to main branch and deploy the code to prod/server
+ 
+ 
+## Branching Strategy
+### 1. Main Branch
+The **Main Branch** always contains the production-ready code. Whatever code is currently running in the production environment should be available in the main branch.
+### 2. Feature Branch
+A **Feature Branch** is created whenever a new feature needs to be implemented or a bug needs to be fixed. All new development changes are done in the feature branch.
+### 3. Snapshot Branch
+A **Snapshot Branch** is created with a naming convention that includes the month, date, and version number. It is used for testing in the development environment. The code is copied from the feature branch into the snapshot branch for validation.
+### 4. Release Branch
+A **Release Branch** is similar to a snapshot branch but follows a naming convention that ends with `_rc` (Release Candidate), for example: `Jul29_2026_v1.0_rc`.
+This branch is used for:
+ 
+* Deployment to the testing environment.
+* Performance testing.
+* End-to-end validation and other testing activities.
+ 
+Once all tests pass successfully, the release is deployed to production. The release then goes through a validation period (typically around 3 days). If no issues are identified during this period, the changes are merged into the **Main Branch**.
+### 5. Hotfix Branch
+If any issues are discovered during the validation period and can be resolved quickly, a **Hotfix Branch** is created to implement and deploy the fix.
+If the issue cannot be resolved within the validation period:
+ 
+* Revert the changes in production.
+* Create a new feature branch.
+* Implement the required fixes.
+* Restart the release process.
+ 
+***
+ 
+## Important: Release Process
+ 
+1. **Backup** – Take a backup of the existing production code before deployment.
+2. **Deployment** – Deploy the new release to production.
+3. **Fallback/Rollback Plan** – Have a rollback strategy ready to restore the previous version if any critical issues occur after deployment.
